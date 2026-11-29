@@ -67,6 +67,7 @@
   --spring: #e8861a;      /* logo orange, small markers only */
   --logo-light: block; --logo-dark: none;
   --hero-bg-opacity: .2;
+  --band: #e2e9f1;
   --hot: #b4432f;         /* hot water line, used only in the mechanical sheet */
   --sheet: #f8fafb;
   --tile: #262c31;         /* logo tiles, same in both themes so white logo text reads */
@@ -79,14 +80,14 @@
   :root:not([data-theme="light"]) {
     --bg: #15191c; --surface: #1d2226; --ink: #e4e8eb; --muted: #9aa5ad; --line: #343c42;
     --accent: #6ea8e8; --accent-ink: #0c1a22; --hot: #e07a62; --sheet: #191e21;
-    --spring: #f39a35; --logo-light: none; --logo-dark: block; --hero-bg-opacity: .3;
+    --spring: #f39a35; --logo-light: none; --logo-dark: block; --hero-bg-opacity: .3; --band: #19212a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #15191c; --surface: #1d2226; --ink: #e4e8eb; --muted: #9aa5ad; --line: #343c42;
   --accent: #6ea8e8; --accent-ink: #0c1a22; --hot: #e07a62; --sheet: #191e21;
-  --spring: #f39a35; --logo-light: none; --logo-dark: block; --hero-bg-opacity: .3;
+  --spring: #f39a35; --logo-light: none; --logo-dark: block; --hero-bg-opacity: .3; --band: #19212a;
   color-scheme: dark;
 }
 
@@ -223,6 +224,44 @@ section { padding-block: 4.5rem; }
 .ref:hover .ref-meta span, .ref:focus-visible .ref-meta span { text-decoration: underline; }
 @media (max-width: 900px) { .refs { grid-template-columns: 1fr; } }
 
+/* Feature: factory bar order */
+.feature { background: var(--band); border-block: 1px solid var(--line); }
+.feature-head { display: flex; flex-direction: column; gap: .8rem; max-width: 46rem; margin-bottom: 2.5rem; }
+.feature-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
+.feature-head p { font-size: 1.1rem; color: var(--muted); }
+.feature-head p strong { color: var(--ink); font-weight: 600; }
+.badge { align-self: flex-start; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; background: var(--spring); color: #1d1206; padding: .3rem .6rem; }
+.feature-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: start; }
+.feature-steps { list-style: none; margin: 0; padding: 0; counter-reset: fs; display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+.feature-steps li { counter-increment: fs; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: .75rem; row-gap: .25rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+.feature-steps li::before { content: counter(fs, decimal-leading-zero); grid-row: span 2; font-family: var(--mono); font-size: .85rem; color: var(--spring); padding-top: .2rem; }
+.feature-steps strong { font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+.feature-steps span { color: var(--muted); font-size: .97rem; }
+.feature-visual { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.cut-plan { background: var(--surface); border: 1px solid var(--line); padding: 1rem; display: flex; flex-direction: column; gap: .75rem; }
+.bar-row { display: flex; align-items: center; gap: .6rem; }
+.bar { flex: 1; display: flex; height: 2.1rem; gap: 2px; min-width: 0; }
+.cut { display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: .68rem; font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; }
+.cut:nth-child(even) { background: color-mix(in srgb, var(--accent) 78%, var(--bg)); }
+.cut.waste { background: repeating-linear-gradient(135deg, var(--spring) 0 3px, transparent 3px 7px); outline: 1px solid var(--spring); outline-offset: -1px; }
+.bar-x { font-family: var(--mono); font-size: .8rem; color: var(--muted); width: 2.2rem; text-align: right; }
+.cut-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; font-size: .8rem; color: var(--muted); align-items: center; }
+.cut-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.sw { display: inline-block; width: .9rem; height: .9rem; }
+.sw-cut { background: var(--accent); }
+.sw-waste { background: repeating-linear-gradient(135deg, var(--spring) 0 2px, transparent 2px 5px); outline: 1px solid var(--spring); }
+.cut-total { margin-left: auto; font-family: var(--mono); color: var(--ink); font-weight: 500; }
+.gains { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.gains li { display: flex; flex-direction: column; gap: .35rem; border-top: 2px solid var(--spring); padding-top: .9rem; min-width: 0; }
+.gains strong { font-family: var(--display); font-size: 1.15rem; font-weight: 600; }
+.gains span { color: var(--muted); font-size: .93rem; }
+.hero-flag { display: inline-flex; align-items: center; gap: .6rem; flex-wrap: wrap; align-self: flex-start; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; border: 1px solid var(--line); background: var(--surface); padding: .5rem .8rem .5rem .5rem; }
+.hero-flag span { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; background: var(--spring); color: #1d1206; padding: .2rem .45rem; }
+.hero-flag:hover { border-color: var(--spring); }
+.tab-new { position: relative; }
+.tab-new::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--spring); }
+.li-new { font-weight: 600; }
+
 /* Upload form */
 .upload-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; max-width: 46rem; background: var(--surface); border: 1px solid var(--line); padding: 1.75rem; }
 .field { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
@@ -285,10 +324,14 @@ section { padding-block: 4.5rem; }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
   .split { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .gains { grid-template-columns: 1fr 1fr; }
   .upload-form { grid-template-columns: 1fr; padding: 1.25rem; }
   .upload-form > .btn { justify-self: stretch; justify-content: center; }
 }
 @media (max-width: 520px) {
+  .gains { grid-template-columns: 1fr; }
+  .cut { font-size: .58rem; }
   .nav { gap: 1rem; }
   .steps { grid-template-columns: 1fr; }
   .step { padding-right: 0; }
@@ -328,6 +371,7 @@ section { padding-block: 4.5rem; }
           <a class="btn btn-primary" href="#proje-gonder">Proje gönderin</a>
           <a class="btn btn-ghost" href="#hizmetler">Hizmetleri görün</a>
         </div>
+        <a class="hero-flag" href="#boy-siparisi"><span>Fark</span>Metrajla birlikte fabrika boy sipariş listesi de veriyoruz →</a>
       </div>
 
       <figure class="sheet" style="margin:0" aria-label="Örnek metraj cetveli">
@@ -336,6 +380,7 @@ section { padding-block: 4.5rem; }
           <div class="tabs" role="tablist" aria-label="Metraj türü">
             <button class="tab" role="tab" id="tab-al" aria-selected="true" aria-controls="sheet-al">Alüminyum</button>
             <button class="tab" role="tab" id="tab-mk" aria-selected="false" aria-controls="sheet-mk">Mekanik</button>
+            <button class="tab tab-new" role="tab" id="tab-boy" aria-selected="false" aria-controls="sheet-boy">Boy siparişi</button>
           </div>
         </div>
 
@@ -363,12 +408,72 @@ section { padding-block: 4.5rem; }
             </tbody>
           </table>
         </div>
+        <div class="table-scroll" id="sheet-boy" role="tabpanel" aria-labelledby="tab-boy" hidden>
+          <table>
+            <thead><tr><th>Profil</th><th>Boy</th><th class="num">Adet</th><th class="num">Sipariş</th><th class="num">İhtiyaç</th><th class="num">Fire</th></tr></thead>
+            <tbody>
+              <tr><td>Kasa</td><td>6,5 m</td><td class="num">21</td><td class="num">136,5 m</td><td class="num">129,6 m</td><td class="num">%5,1</td></tr>
+              <tr><td>Kanat</td><td>6,5 m</td><td class="num">20</td><td class="num">130,0 m</td><td class="num">123,8 m</td><td class="num">%4,8</td></tr>
+              <tr><td>Cam çıtası</td><td>6,0 m</td><td class="num">19</td><td class="num">114,0 m</td><td class="num">108,5 m</td><td class="num">%4,8</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">Toplam</td><td class="num">60</td><td class="num">380,5 m</td><td class="num">361,9 m</td><td class="num">%4,9</td></tr></tfoot>
+          </table>
+        </div>
         <figcaption class="sheet-note">Örnek tablodur. Gerçek bir projeye ait değildir.</figcaption>
       </figure>
     </div>
   </div>
 
-  <div class="wrap"><div class="dim" role="presentation"></div></div>
+  <section class="feature" id="boy-siparisi">
+    <div class="wrap">
+      <div class="feature-head">
+        <span class="badge">Fark yaratan hizmet</span>
+        <h2>Metrajdan fabrika siparişine</h2>
+        <p>Çoğu metraj “toplam kaç metre profil gerekir” sorusunda biter. Biz bir adım ileri gidiyoruz: projedeki her pencere ve kapıyı parça parça kesim listesine çeviriyor, fabrikaya <strong>hangi profilden kaç boy</strong> sipariş vermeniz gerektiğini en az fireyle hesaplıyoruz.</p>
+      </div>
+
+      <div class="feature-grid">
+        <ol class="feature-steps">
+          <li><strong>Tip ve adet</strong><span>Mimari projeden pencere, kapı ve diğer doğramaların tip ve adet listesini çıkarıyoruz.</span></li>
+          <li><strong>Profil eşleştirme</strong><span>Detay projeden her tipin kasa, kanat, orta kayıt ve çıta profillerini, parça ölçüleriyle birlikte belirliyoruz.</span></li>
+          <li><strong>Kesim planı</strong><span>Parçaları 6 ve 6,5 metrelik boylara en az fire kalacak şekilde yerleştiriyoruz.</span></li>
+          <li><strong>Fabrika sipariş listesi</strong><span>Profil, boy, adet ve toplam metreyi fabrikaya doğrudan gönderebileceğiniz bir belgede teslim ediyoruz.</span></li>
+        </ol>
+
+        <div class="feature-visual">
+          <div class="cut-plan" aria-label="Örnek kesim planı: kasa profili, 6500 mm boy">
+            <div class="cut-plan-head"><span class="label">Kesim planı · Kasa profili · 6500 mm boy</span></div>
+            <div class="bar-row"><div class="bar"><span class="cut" style="flex:1500">1500</span><span class="cut" style="flex:1200">1200</span><span class="cut" style="flex:1200">1200</span><span class="cut" style="flex:1200">1200</span><span class="cut" style="flex:1200">1200</span><span class="cut waste" style="flex:200" title="Fire 200 mm"></span></div><span class="bar-x">×12</span></div>
+            <div class="bar-row"><div class="bar"><span class="cut" style="flex:1500">1500</span><span class="cut" style="flex:1500">1500</span><span class="cut" style="flex:1500">1500</span><span class="cut" style="flex:1500">1500</span><span class="cut waste" style="flex:500" title="Fire 500 mm"></span></div><span class="bar-x">×9</span></div>
+            <div class="cut-legend"><span><i class="sw sw-cut"></i>Parça (mm)</span><span><i class="sw sw-waste"></i>Fire</span><span class="cut-total">21 boy · fire %5,1</span></div>
+          </div>
+
+          <figure class="sheet" style="margin:0" aria-label="Örnek fabrika sipariş listesi">
+            <div class="sheet-head"><span class="label">Fabrika sipariş listesi</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Profil</th><th>Boy</th><th class="num">Adet</th><th class="num">Sipariş</th><th class="num">İhtiyaç</th><th class="num">Fire</th></tr></thead>
+                <tbody>
+                  <tr><td>Kasa</td><td>6,5 m</td><td class="num">21</td><td class="num">136,5 m</td><td class="num">129,6 m</td><td class="num">%5,1</td></tr>
+                  <tr><td>Kanat</td><td>6,5 m</td><td class="num">20</td><td class="num">130,0 m</td><td class="num">123,8 m</td><td class="num">%4,8</td></tr>
+                  <tr><td>Cam çıtası</td><td>6,0 m</td><td class="num">19</td><td class="num">114,0 m</td><td class="num">108,5 m</td><td class="num">%4,8</td></tr>
+                </tbody>
+                <tfoot><tr><td colspan="2">Toplam</td><td class="num">60</td><td class="num">380,5 m</td><td class="num">361,9 m</td><td class="num">%4,9</td></tr></tfoot>
+              </table>
+            </div>
+            <figcaption class="sheet-note">Örnek tablodur. Gerçek bir projeye ait değildir.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <ul class="gains">
+        <li><strong>Fazla profil almazsınız</strong><span>Depoda bekleyen alüminyuma para bağlamazsınız.</span></li>
+        <li><strong>Eksik profil yüzünden iş durmaz</strong><span>İkinci sipariş ve ek nakliye derdi olmaz.</span></li>
+        <li><strong>Fire baştan bellidir</strong><span>Maliyetinizi siparişten önce bilirsiniz.</span></li>
+        <li><strong>Kesim listesi atölyeye hazırdır</strong><span>Hangi boydan hangi parçanın kesileceği yazılıdır.</span></li>
+      </ul>
+    </div>
+  </section>
 
   <section id="hizmetler">
     <div class="wrap">
@@ -388,6 +493,7 @@ section { padding-block: 4.5rem; }
             <li>Cam balkon ve duşakabin</li>
             <li>m², mt ve profil ağırlığı (kg) hesabı</li>
             <li>Cam, aksesuar ve fitil miktarları</li>
+            <li class="li-new">Fabrika boy sipariş listesi ve kesim planı</li>
           </ul>
         </article>
         <article class="service">
@@ -446,6 +552,7 @@ section { padding-block: 4.5rem; }
           <div><dt>Excel</dt><dd>Formülleri açık, düzenlenebilir metraj cetvelleri</dd></div>
           <div><dt>PDF</dt><dd>Basıma hazır keşif özeti ve doğrama listesi</dd></div>
           <div><dt>Görünüş</dt><dd>Her alüminyum eleman tipi için ölçülü görünüş paftası</dd></div>
+          <div><dt>Sipariş</dt><dd>Profil boy sipariş listesi ve kesim planı</dd></div>
           <div><dt>Not</dt><dd>Projede eksik ya da çelişkili bulduğumuz noktaların listesi</dd></div>
         </dl>
       </div>
@@ -565,7 +672,7 @@ section { padding-block: 4.5rem; }
 (function () {
   var tabs = document.querySelectorAll('.tab');
   var title = document.getElementById('sheet-title');
-  var titles = { 'sheet-al': 'Doğrama listesi', 'sheet-mk': 'Tesisat metrajı' };
+  var titles = { 'sheet-al': 'Doğrama listesi', 'sheet-mk': 'Tesisat metrajı', 'sheet-boy': 'Fabrika sipariş listesi' };
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) {
