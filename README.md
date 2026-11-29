@@ -2,4 +2,4 @@
 
 Alüminyum sistemleri ve mekanik tesisatta metraj, keşif ve danışmanlık.
 
-Site: https://yaymuhendislik.github.io
+Site: https://yaymuhendislik.net
