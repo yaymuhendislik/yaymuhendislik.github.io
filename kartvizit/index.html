@@ -133,9 +133,9 @@ main { padding-block: 2.5rem 4rem; }
 .side .foot .role { grid-column: 1; grid-row: 4; font: 500 calc(2.6 * var(--mm)) / 1 var(--body); color: #5d676e; margin-bottom: calc(-.25 * var(--mm)); }
 .side .foot > .row { grid-column: 2; justify-self: stretch; color: inherit; text-decoration: none; }
 .side .foot .web { color: var(--card-blue); font-weight: 500; }
-/* Contact lines: icon on the left edge, text on the right edge, so all four
-   lines share one straight left edge and one straight right edge. */
-.side .foot .row { display: flex; align-items: center; justify-content: space-between; gap: calc(2.5 * var(--mm)); }
+/* Contact lines: icons share one left edge and the text starts on a second
+   straight edge right after them (left-aligned). */
+.side .foot .row { display: flex; align-items: center; justify-content: flex-start; gap: calc(1.6 * var(--mm)); }
 .side .foot .ico { flex: none; width: calc(2.3 * var(--mm)); height: calc(2.3 * var(--mm)); margin-block: calc(-.5 * var(--mm)); color: var(--card-blue); }
 .side .foot .ico.wa { color: #1a7f45; }
 .side .foot .city { color: #5d676e; }
