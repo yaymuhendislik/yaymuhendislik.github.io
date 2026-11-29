@@ -131,9 +131,13 @@ main { padding-block: 2.5rem 4rem; }
 .side .foot .name { grid-column: 1; grid-row: 1 / span 2; font: 700 calc(6 * var(--mm)) / 1 var(--display); letter-spacing: -.005em;
   margin-bottom: calc(-.5 * var(--mm)); /* larger type sits higher in its line box; pull its baseline onto the e-posta line */ }
 .side .foot .role { grid-column: 1; grid-row: 4; font: 500 calc(2.6 * var(--mm)) / 1 var(--body); color: #5d676e; margin-bottom: calc(-.25 * var(--mm)); }
-.side .foot > a, .side .foot .city { grid-column: 2; justify-self: end; text-align: right; color: inherit; text-decoration: none; }
+.side .foot > .row { grid-column: 2; justify-self: stretch; color: inherit; text-decoration: none; }
 .side .foot .web { color: var(--card-blue); font-weight: 500; }
-.side .foot .wa-ico { display: inline-block; width: calc(2.3 * var(--mm)); height: calc(2.3 * var(--mm)); vertical-align: calc(-.35 * var(--mm)); margin: calc(-.5 * var(--mm)) calc(.8 * var(--mm)) calc(-.5 * var(--mm)) 0; color: #1a7f45; }
+/* Contact lines: icon on the left edge, text on the right edge, so all four
+   lines share one straight left edge and one straight right edge. */
+.side .foot .row { display: flex; align-items: center; justify-content: space-between; gap: calc(2.5 * var(--mm)); }
+.side .foot .ico { flex: none; width: calc(2.3 * var(--mm)); height: calc(2.3 * var(--mm)); margin-block: calc(-.5 * var(--mm)); color: var(--card-blue); }
+.side .foot .ico.wa { color: #1a7f45; }
 .side .foot .city { color: #5d676e; }
 .side .qr { position: absolute; right: calc(7 * var(--mm)); top: calc(5.5 * var(--mm)); width: calc(14 * var(--mm)); height: calc(14 * var(--mm)); }
 .side .qr svg { display: block; width: 100%; height: 100%; }
@@ -196,10 +200,10 @@ main { padding-block: 2.5rem 4rem; }
           <div class="foot">
             <strong class="name">Yusuf Yavuz</strong>
             <span class="role">Makine Mühendisi</span>
-            <a href="tel:+905441151443"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg>0 (544) 115 14 43</a>
-            <a href="mailto:info@yaymuhendislik.net">info@yaymuhendislik.net</a>
-            <a class="web" href="../">yaymuhendislik.net</a>
-            <span class="city">Ergani / Diyarbakır</span>
+            <a class="row" href="tel:+905441151443"><svg class="ico wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg><span>0 (544) 115 14 43</span></a>
+            <a class="row" href="mailto:info@yaymuhendislik.net"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="E-posta"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>info@yaymuhendislik.net</span></a>
+            <a class="row web" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Web"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>yaymuhendislik.net</span></a>
+            <span class="row city"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Adres"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Ergani / Diyarbakır</span></span>
           </div>
         </div>
       </div>
@@ -216,10 +220,10 @@ main { padding-block: 2.5rem 4rem; }
           <div class="foot">
             <strong class="name">Yusuf Yavuz</strong>
             <span class="role">Makine Mühendisi</span>
-            <a href="tel:+905441151443"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg>0 (544) 115 14 43</a>
-            <a href="mailto:info@yaymuhendislik.net">info@yaymuhendislik.net</a>
-            <a class="web" href="../">yaymuhendislik.net</a>
-            <span class="city">Ergani / Diyarbakır</span>
+            <a class="row" href="tel:+905441151443"><svg class="ico wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg><span>0 (544) 115 14 43</span></a>
+            <a class="row" href="mailto:info@yaymuhendislik.net"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="E-posta"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>info@yaymuhendislik.net</span></a>
+            <a class="row web" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Web"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>yaymuhendislik.net</span></a>
+            <span class="row city"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Adres"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Ergani / Diyarbakır</span></span>
           </div>
         </div>
       </div>
