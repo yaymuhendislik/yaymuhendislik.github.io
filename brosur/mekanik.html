@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<meta name="robots" content="noindex">
+<title>Mekanik Tesisat Broşürü</title>
+<link rel="stylesheet" href="brosur.css">
+<style>
+h1 em { color: var(--hot); }
+.art-pipes { right: 60px; top: 590px; width: 318px; height: 568px; opacity: .9; }
+.list { max-width: 600px; }
+.list li b.c-cold { color: var(--blue); }
+.list li b.c-hot { color: var(--hot); }
+.list li b.c-air { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="poster">
+  <svg class="art art-pipes" id="pipes" viewBox="0 100 560 1000" aria-hidden="true"></svg>
+  <img class="logo" src="../logo-dark.png" alt="YAY Mühendislik">
+
+  <p class="tag">Mekanik tesisat</p>
+  <h1>Tesisatın metrajı <em>bizden.</em></h1>
+  <p class="lede">Boru, ekipman ve armatürleri sistem sistem ayırıp çap&nbsp;çap ölçüyoruz.</p>
+
+  <ul class="list">
+    <li><b class="c-cold">01</b>Sıhhi tesisat ve pis su</li>
+    <li><b class="c-hot">02</b>Isıtma ve soğutma</li>
+    <li><b class="c-air">03</b>Havalandırma ve kanal</li>
+    <li><b>04</b>Yangın söndürme tesisatı</li>
+    <li><b>05</b>Keşif ve hakediş</li>
+  </ul>
+
+  <div class="chips"><span>Excel cetvel</span><span>PDF keşif</span><span>Poz eşleştirme</span></div>
+
+  <div class="cta">
+    <p class="cta-title">Projenizi WhatsApp'tan gönderin, aynı gün fiyat verelim.</p>
+    <div class="wa-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg>
+      <strong>0544 115 14 43</strong>
+    </div>
+    <p class="cta-meta"><span>yaymuhendislik.net</span><span>Ergani / Diyarbakır · Türkiye geneli</span></p>
+  </div>
+</div>
+<script>
+// Isometric riser diagram: cold & hot risers with branches, panel radiators,
+// a ventilation duct at the top and a sprinkler line. Drawn here so the numbers stay readable.
+(function () {
+  const svg = document.getElementById('pipes');
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = 0.866, S = 0.5;
+  const COLD = '#3f8fe0', HOT = '#e2694f', AIR = '#a4afb7', FIRE = '#f0902a';
+  const v = (p, L) => [p[0] - C * L, p[1] + S * L];   // left-down axis
+  const u = (p, L) => [p[0] + C * L, p[1] + S * L];   // right-down axis
+  const up = (p, h) => [p[0], p[1] - h];
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  const line = (pts, color, w = 9, extra = {}) =>
+    el('polyline', Object.assign({ points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, extra));
+  const poly = (pts, attrs) => el('polygon', Object.assign({ points: pts.map(p => p.join(',')).join(' ') }, attrs));
+  const valve = (p, color) => poly([[p[0] - 13, p[1] - 14], [p[0] + 13, p[1] - 14], [p[0] - 13, p[1] + 14], [p[0] + 13, p[1] + 14]], { fill: 'none', stroke: color, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+
+  // ventilation duct (rectangular, along the left-down axis)
+  const d0 = [470, 120];
+  const d1 = v(d0, 420);
+  const w = 70, h = 46;
+  const top = [d0, u(d0, w), u(d1, w), d1];
+  const side = [u(d0, w), u(d1, w), [u(d1, w)[0], u(d1, w)[1] + h], [u(d0, w)[0], u(d0, w)[1] + h]];
+  poly(side, { fill: 'rgba(164,175,183,.12)', stroke: AIR, 'stroke-width': 4 });
+  poly(top, { fill: 'rgba(164,175,183,.2)', stroke: AIR, 'stroke-width': 4 });
+  const end = [d0, u(d0, w), [u(d0, w)[0], u(d0, w)[1] + h], [d0[0], d0[1] + h]];
+  poly(end, { fill: 'rgba(164,175,183,.32)', stroke: AIR, 'stroke-width': 4 });
+  // diffusers under the duct
+  [120, 300].forEach(L => {
+    const a = v(u(d0, w / 2), L);
+    poly([[a[0] - 26, a[1] + h + 10], [a[0] + 26, a[1] + h + 10], [a[0] + 16, a[1] + h + 28], [a[0] - 16, a[1] + h + 28]], { fill: 'none', stroke: AIR, 'stroke-width': 4 });
+  });
+
+  // sprinkler line
+  const f0 = [520, 300], f1 = v(f0, 460);
+  line([f0, f1], FIRE, 7, { 'stroke-dasharray': '22 12' });
+  [80, 230, 380].forEach(L => {
+    const a = v(f0, L);
+    line([a, [a[0], a[1] + 30]], FIRE, 6);
+    poly([[a[0] - 14, a[1] + 30], [a[0] + 14, a[1] + 30], [a[0], a[1] + 50]], { fill: FIRE });
+  });
+
+  // risers
+  const xc = 430, xh = 480, yTop = 360, yBot = 1040;
+  line([[xc, yTop], [xc, yBot]], COLD, 11);
+  line([[xh, yTop + 20], [xh, yBot]], HOT, 11);
+
+  // floors
+  [430, 660, 890].forEach((y, i) => {
+    // hot branch to a panel radiator
+    const hs = [xh, y];
+    const hb = v(hs, 250);
+    line([hs, hb], HOT, 8);
+    const r0 = v(hb, 10), r1 = v(r0, 170), rh = 96;
+    poly([r0, r1, up(r1, rh), up(r0, rh)], { fill: 'rgba(226,105,79,.16)', stroke: HOT, 'stroke-width': 5 });
+    for (let k = 1; k < 12; k++) { const a = v(r0, k * 170 / 12); line([a, up(a, rh)], HOT, 2.5); }
+    valve([xh, y + 48], HOT);
+
+    // cold branch to a fixture
+    const cs = [xc, y + 70];
+    const cb = v(cs, 150 + i * 30);
+    line([cs, cb, up(cb, 70)], COLD, 8);
+    el('circle', { cx: up(cb, 70)[0], cy: up(cb, 70)[1], r: 13, fill: 'none', stroke: COLD, 'stroke-width': 5 });
+    valve([xc, y + 120], COLD);
+
+    // dimension label
+    const t = el('text', { x: 530, y: y + 10, fill: '#a4afb7', 'font-family': 'IBM Plex Mono, monospace', 'font-size': 22, 'text-anchor': 'end' });
+    t.textContent = ['Ø25', 'Ø32', 'Ø40'][i];
+  });
+})();
+</script>
+</body>
+</html>
