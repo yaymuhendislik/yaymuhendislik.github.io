@@ -2,7 +2,8 @@
 # Units are mm; x = 0 is the card's left edge. Oblique projection: the section plane
 # (u = depth, v = height, downward) maps to screen as x += KX*u, y += v - KY*u.
 import math, json
-KX, KY = 0.52, 0.30
+KX, KY = 0.80, 0.32
+PD, PH = 6.0, 3.8          # profile section depth / height (mm on the card)
 RIGHT = 79.0            # right margin of the card content
 def f(n): return f"{n:.2f}".rstrip('0').rstrip('.')
 def pts(P): return " ".join(f"{f(x)},{f(y)}" for x, y in P)
@@ -11,30 +12,53 @@ def poly(P, fill, stroke=None, sw=0.12):
     return f'<polygon points="{pts(P)}" fill="{fill}"{s}/>'
 
 # ---------------- aluminum profile ----------------
+# Thermally broken window frame (kasa) profile, modelled on img/pencere-kesit.webp:
+# outer aluminum shell (taller, forms the sash stop), two polyamide bridges with an
+# insulation cavity between them, inner aluminum shell with three chambers.
+# Long faces are anthracite (RAL 7016 powder coat); the cut end shows bare aluminum.
 def profile():
-    D, H, t = 5.6, 3.0, 0.32       # section depth, height, wall
-    fa, fh = 4.3, 0.85             # fin (glazing lip) at u = fa..fa+t, height fh above top
-    X1 = RIGHT - KX * D            # x of the end cap's front edge
-    Y = 0.85 + KY * D              # screen y of the front-top edge (leaves room for fin + rise)
+    D, H, t = PD, PH, 0.24        # section depth (u), height (v, downward), wall
+    uo = 2.04                      # outer shell: u 0..uo, v 0..H
+    ui, vi0, vi1 = 3.36, 0.3, 3.5    # inner shell: u ui..D, v vi0..vi1
+    pb = [(0.62, 0.92), (2.88, 3.18)]  # polyamide bridges (v ranges)
+    X1 = RIGHT - KX * D
+    Y = 0.4 + KY * D
     def P(x, u, v): return (x + KX * u, Y + v - KY * u)
+    def face_top(u0, u1, v, col):   # horizontal face along the bar
+        return poly([P(0, u0, v), P(X1, u0, v), P(X1, u1, v), P(0, u1, v)], col, "#262c30", .08)
+    def face_front(u, v0, v1, col): # face looking at the viewer along the bar
+        return poly([P(0, u, v0), P(X1, u, v0), P(X1, u, v1), P(0, u, v1)], col, "#262c30", .08)
     out = []
-    # faces, back to front
-    out.append(poly([P(0, fa + t, 0), P(X1, fa + t, 0), P(X1, D, 0), P(0, D, 0)], "#dfe4e8", "#8a959c"))      # top behind fin
-    out.append(poly([P(0, fa, -fh), P(X1, fa, -fh), P(X1, fa + t, -fh), P(0, fa + t, -fh)], "#eef1f3", "#8a959c"))  # fin top
-    out.append(poly([P(0, fa, 0), P(X1, fa, 0), P(X1, fa, -fh), P(0, fa, -fh)], "#c3cbd1", "#8a959c"))          # fin front
-    out.append(poly([P(0, 0, 0), P(X1, 0, 0), P(X1, fa, 0), P(0, fa, 0)], "#e4e8eb", "#8a959c"))                # top
-    out.append(poly([P(0, 0, 0), P(X1, 0, 0), P(X1, 0, H), P(0, 0, H)], "#b9c2c8", "#7c878f"))                  # front face
-    out.append(f'<line x1="0" y1="{f(Y + .45)}" x2="{f(X1)}" y2="{f(Y + .45)}" stroke="#d9dfe3" stroke-width=".22"/>')   # highlight
-    out.append(f'<line x1="0" y1="{f(Y + H - .35)}" x2="{f(X1)}" y2="{f(Y + H - .35)}" stroke="#a3adb4" stroke-width=".18"/>')
-    # end cap: section outline (with fin) as cut material, chambers as hollow
-    outline = [(0, 0), (fa, 0), (fa, -fh), (fa + t, -fh), (fa + t, 0), (D, 0), (D, H), (0, H)]
-    out.append(poly([P(X1, u, v) for u, v in outline], "#8d989f", "#4f5a61", .14))
-    w1, w2 = 1.75, 3.6             # internal webs
-    for a, b in [(t, w1 - t / 2), (w1 + t / 2, w2 - t / 2), (w2 + t / 2, D - t)]:
-        out.append(poly([P(X1, u, v) for u, v in [(a, t), (b, t), (b, H - t), (a, H - t)]], "#3c454b"))
-    # a small thermal-break hint: two dark polyamide strips in the middle web zone
-    height = Y + H
-    return out, height
+    # body, back to front
+    out.append(face_top(ui, D, vi0, "#59626a"))          # inner shell top
+    out.append(face_front(ui, vi0, pb[0][0], "#3f474d")) # inner shell wall above the bridge
+    out.append(face_top(uo, ui, pb[0][0], "#1d2124"))    # polyamide bridge, seen in the groove
+    out.append(face_top(0, uo, 0, "#646d74"))            # outer shell top
+    out.append(face_front(0, 0, H, "#3b4247"))           # outer face, anthracite
+    out.append(f'<line x1="0" y1="{f(Y + .12)}" x2="{f(X1)}" y2="{f(Y + .12)}" stroke="#6b747b" stroke-width=".14"/>')  # edge highlight
+    # end cap: bare aluminum section
+    AL, ALS, CH = "#d3d9dd", "#59646b", "#5d666d"
+    def cap(rect_or_pts, fill, stroke=None, sw=.08):
+        if len(rect_or_pts) == 4 and not isinstance(rect_or_pts[0], tuple):
+            u0, v0, u1, v1 = rect_or_pts
+            rect_or_pts = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+        return poly([P(X1, u, v) for u, v in rect_or_pts], fill, stroke, sw)
+    # insulation cavity between the bridges (open, so it reads dark)
+    out.append(cap((uo, pb[0][1], ui, pb[1][0]), "#3a4247"))
+    # shells
+    out.append(cap((0, 0, uo, H), AL, ALS))
+    out.append(cap((ui, vi0, D, vi1), AL, ALS))
+    # chambers: outer shell (two tall), inner shell (one tall + two stacked)
+    for r in [(t, t, 0.95, H - t), (0.95 + t, t, uo - t, H - t),
+              (ui + t, vi0 + t, 4.3, vi1 - t),
+              (4.3 + t, vi0 + t, D - t, 1.8), (4.3 + t, 1.8 + t, D - t, vi1 - t)]:
+        out.append(cap(r, CH))
+    # polyamide bridges: dog-bone strips hooked into both shells
+    for v0, v1 in pb:
+        out.append(cap((uo - .2, v0, ui + .2, v1), "#1d2124"))
+        for uu in (uo - .3, ui + .05):
+            out.append(cap((uu, v0 - .14, uu + .25, v1 + .14), "#1d2124"))
+    return out, Y + H
 
 # ---------------- PPR-C pipe ----------------
 def pipe():
@@ -46,7 +70,7 @@ def pipe():
     probe = E(0, 0, R)
     maxx = max(p[0] for p in probe); miny = min(p[1] for p in probe)
     X1 = RIGHT - maxx
-    Y = 0.85 + 0.6 - miny          # vertically centre against the profile's band
+    Y = 0.4 + (KY * PD + PH - (max(p[1] for p in probe) - miny)) / 2 - miny   # centre on the profile's band
     end = E(X1, Y, R)
     top = min(end, key=lambda p: p[1]); bot = max(end, key=lambda p: p[1])
     # body hull: left card edge, along top tangent, right arc of the end ellipse, back along bottom
