@@ -101,7 +101,8 @@ main { padding-block: 2.5rem 4rem; }
 }
 .face { --mm: calc(100cqw / 85); position: absolute; inset: 0; }
 
-/* Both sides share one layout; only the discipline and the corner tick differ. */
+/* Both sides share one layout; only the discipline and the corner tick differ.
+   The QR code encodes https://yaymuhendislik.net/kartvizit/ directly (static, never expires). */
 .side { background: var(--card-paper); color: var(--card-ink); }
 .side .tick { position: absolute; right: 0; top: 0; width: calc(3 * var(--mm)); height: calc(14 * var(--mm)); background: var(--tick); }
 .front { --tick: var(--card-orange); }
@@ -125,6 +126,10 @@ main { padding-block: 2.5rem 4rem; }
 .side .reach { position: absolute; right: calc(6 * var(--mm)); bottom: calc(6 * var(--mm)); text-align: right; font: 400 calc(2 * var(--mm)) / 1.5 var(--mono); }
 .side .reach a { color: inherit; text-decoration: none; display: block; }
 .side .reach .web { color: var(--card-blue); font-weight: 500; }
+.side .reach .wa-ico { display: inline-block; width: calc(2.3 * var(--mm)); height: calc(2.3 * var(--mm)); vertical-align: calc(-.35 * var(--mm)); margin-right: calc(.8 * var(--mm)); color: #1a7f45; }
+.side .reach .city { display: block; color: #5d676e; }
+.side .qr { position: absolute; right: calc(7 * var(--mm)); top: calc(5.5 * var(--mm)); width: calc(14 * var(--mm)); height: calc(14 * var(--mm)); }
+.side .qr svg { display: block; width: 100%; height: 100%; }
 
 /* ---------- Print sheets (A4, 2 × 5 cards) ---------- */
 .sheets { display: none; }
@@ -177,14 +182,16 @@ main { padding-block: 2.5rem 4rem; }
       <div class="card" id="card-front">
         <div class="face side front">
           <span class="tick" aria-hidden="true"></span>
+          <a class="qr" href="./" aria-label="Kartvizit sayfasının QR kodu"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#000" d="M0 0.5h7m2 0h1m1 0h3m3 0h3m2 0h7m-29 1h1m5 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m6 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h1m2 0h3m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m2 0h1m2 0h1m-19 1h1m1 0h5m2 0h4m4 0h1m1 0h1m2 0h5m-26 1h1m2 0h1m5 0h1m2 0h1m2 0h1m1 0h3m1 0h3m3 0h1m-29 1h1m1 0h6m1 0h2m1 0h4m7 0h2m-25 1h1m1 0h4m1 0h3m3 0h1m6 0h1m2 0h1m1 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m1 0h4m2 0h1m1 0h2m1 0h1m5 0h2m-26 1h1m1 0h2m3 0h1m1 0h3m3 0h1m2 0h6m3 0h1m-28 1h4m1 0h1m2 0h1m2 0h1m2 0h2m3 0h7m-27 1h1m2 0h3m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m5 0h1m-27 1h1m1 0h2m1 0h3m3 0h1m4 0h2m1 0h1m2 0h1m1 0h2m-27 1h2m2 0h1m2 0h3m2 0h3m1 0h9m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h2m1 0h2m1 0h4m1 0h1m2 0h1m2 0h2m1 0h1m-27 1h1m1 0h2m3 0h1m1 0h1m3 0h1m2 0h1m7 0h1m2 0h1m-28 1h1m5 0h3m1 0h2m2 0h4m1 0h6m1 0h3m-21 1h5m3 0h3m1 0h1m3 0h5m-29 1h7m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m1 0h1m2 0h3m2 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m6 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h2m1 0h7m-28 1h1m5 0h1m4 0h3m6 0h1m1 0h4m1 0h1m-28 1h7m1 0h5m1 0h4m1 0h1m1 0h2m2 0h2"/></svg></a>
           <img class="logo" src="../logo-light.png" alt="YAY Mühendislik" width="1000" height="282">
           <div class="disc"><strong>Alüminyum Sistemleri Metrajı</strong><span>Pencere · Kapı · Giydirme cephe · Küpeşte</span></div>
           <span class="dimline" aria-hidden="true"></span>
           <div class="person"><strong>Yusuf Yavuz</strong><span>Makine Mühendisi</span></div>
           <div class="reach">
-            <a href="tel:+905441151443">0 (544) 115 14 43</a>
+            <a href="tel:+905441151443"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg>0 (544) 115 14 43</a>
             <a href="mailto:info@yaymuhendislik.net">info@yaymuhendislik.net</a>
             <a class="web" href="../">yaymuhendislik.net</a>
+            <span class="city">Ergani / Diyarbakır</span>
           </div>
         </div>
       </div>
@@ -194,14 +201,16 @@ main { padding-block: 2.5rem 4rem; }
       <div class="card" id="card-back">
         <div class="face side back">
           <span class="tick" aria-hidden="true"></span>
+          <a class="qr" href="./" aria-label="Kartvizit sayfasının QR kodu"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#000" d="M0 0.5h7m2 0h1m1 0h3m3 0h3m2 0h7m-29 1h1m5 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m6 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h1m2 0h3m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m2 0h1m2 0h1m-19 1h1m1 0h5m2 0h4m4 0h1m1 0h1m2 0h5m-26 1h1m2 0h1m5 0h1m2 0h1m2 0h1m1 0h3m1 0h3m3 0h1m-29 1h1m1 0h6m1 0h2m1 0h4m7 0h2m-25 1h1m1 0h4m1 0h3m3 0h1m6 0h1m2 0h1m1 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m1 0h4m2 0h1m1 0h2m1 0h1m5 0h2m-26 1h1m1 0h2m3 0h1m1 0h3m3 0h1m2 0h6m3 0h1m-28 1h4m1 0h1m2 0h1m2 0h1m2 0h2m3 0h7m-27 1h1m2 0h3m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m5 0h1m-27 1h1m1 0h2m1 0h3m3 0h1m4 0h2m1 0h1m2 0h1m1 0h2m-27 1h2m2 0h1m2 0h3m2 0h3m1 0h9m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h2m1 0h2m1 0h4m1 0h1m2 0h1m2 0h2m1 0h1m-27 1h1m1 0h2m3 0h1m1 0h1m3 0h1m2 0h1m7 0h1m2 0h1m-28 1h1m5 0h3m1 0h2m2 0h4m1 0h6m1 0h3m-21 1h5m3 0h3m1 0h1m3 0h5m-29 1h7m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m1 0h1m2 0h3m2 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m6 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h2m1 0h7m-28 1h1m5 0h1m4 0h3m6 0h1m1 0h4m1 0h1m-28 1h7m1 0h5m1 0h4m1 0h1m1 0h2m2 0h2"/></svg></a>
           <img class="logo" src="../logo-light.png" alt="YAY Mühendislik" width="1000" height="282">
           <div class="disc"><strong>Mekanik Tesisat Metrajı</strong><span>Sıhhi · Isıtma-soğutma · Havalandırma · Yangın</span></div>
           <span class="dimline" aria-hidden="true"></span>
           <div class="person"><strong>Yusuf Yavuz</strong><span>Makine Mühendisi</span></div>
           <div class="reach">
-            <a href="tel:+905441151443">0 (544) 115 14 43</a>
+            <a href="tel:+905441151443"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg>0 (544) 115 14 43</a>
             <a href="mailto:info@yaymuhendislik.net">info@yaymuhendislik.net</a>
             <a class="web" href="../">yaymuhendislik.net</a>
+            <span class="city">Ergani / Diyarbakır</span>
           </div>
         </div>
       </div>
