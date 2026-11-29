@@ -75,21 +75,33 @@ p { margin: 0; }
 .top nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
 .top nav a:hover { color: var(--accent); }
 
-main { padding-block: 2.5rem 4rem; }
-.intro { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 2rem; max-width: 38rem; }
+main { padding-block: 1.5rem 4rem; }
+.intro { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1.25rem; max-width: 38rem; }
 .intro p { color: var(--muted); }
 
 .faces { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
 .face-wrap { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
 
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
-.btn {
-  display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
-  padding: .8rem 1.2rem; font: 600 .98rem var(--body);
-  text-decoration: none; border: 2px solid var(--accent);
-  color: var(--accent); background: transparent;
+/* Scanning the card's QR lands here, so the actions come first, as large tap targets. */
+.actions { display: flex; flex-direction: column; gap: .65rem; max-width: 30rem; }
+.act {
+  display: flex; align-items: center; gap: 1rem; width: 100%; padding: .8rem 1.1rem; cursor: pointer;
+  border: 2px solid var(--accent); background: var(--surface); color: var(--ink);
+  font: inherit; text-align: left; text-decoration: none;
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.act svg { flex: none; width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.act svg [fill="currentColor"] { fill: var(--accent); }
+.act span { display: flex; flex-direction: column; min-width: 0; }
+.act strong { font-weight: 600; font-size: 1.08rem; line-height: 1.3; }
+.act small { font-family: var(--mono); font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.act-primary { background: var(--accent); color: var(--accent-ink); }
+.act-primary svg { stroke: var(--accent-ink); }
+.act-primary small { color: inherit; opacity: .85; }
+.act:hover { border-color: var(--ink); }
+
+.design { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.design summary { cursor: pointer; font-weight: 600; color: var(--accent); width: fit-content; }
+.design[open] summary { margin-bottom: 1.25rem; }
 .print-note { margin-top: 1.25rem; font-family: var(--mono); font-size: .8rem; color: var(--muted); max-width: 44rem; }
 
 /* ---------- The card ---------- */
@@ -165,7 +177,7 @@ main { padding-block: 2.5rem 4rem; }
   .faces { grid-template-columns: 1fr; max-width: 30rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn, .top nav a { transition: background-color .15s, color .15s; }
+  .act, .top nav a { transition: background-color .15s, color .15s, border-color .15s; }
 }
 </style>
 </head>
@@ -182,10 +194,35 @@ main { padding-block: 2.5rem 4rem; }
 
 <main class="wrap">
   <div class="intro">
-    <span class="label">Kartvizit</span>
     <h1>Yusuf Yavuz</h1>
-    <p>Makine Mühendisi · YAY Mühendislik. Alüminyum sistemleri ve mekanik tesisat metrajı. İletişim bilgilerini tek dokunuşla rehberinize kaydedebilirsiniz.</p>
+    <p>Makine Mühendisi · Alüminyum ve mekanik tesisat metrajı</p>
   </div>
+
+  <div class="actions">
+    <a class="act act-primary" href="yay-muhendislik.vcf" download="Yusuf Yavuz - YAY Mühendislik.vcf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M19 8v6M16 11h6"/></svg>
+      <span><strong>Rehbere kaydet</strong><small>Yusuf Yavuz · YAY Mühendislik</small></span>
+    </a>
+    <a class="act" href="tel:+905441151443">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg>
+      <span><strong>Ara</strong><small>0 (544) 115 14 43</small></span>
+    </a>
+    <a class="act" href="https://wa.me/905441151443?text=Merhaba%2C%20metraj%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg>
+      <span><strong>WhatsApp</strong><small>Mesaj ya da proje gönderin</small></span>
+    </a>
+    <a class="act" href="mailto:info@yaymuhendislik.net">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+      <span><strong>E-posta</strong><small>info@yaymuhendislik.net</small></span>
+    </a>
+    <button class="act" type="button" id="print">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9V3.5h11V9M6.5 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2.5"/><path d="M6.5 14h11v6.5h-11z"/></svg>
+      <span><strong>Yazdır</strong><small>A4 kâğıda 10 kartvizit</small></span>
+    </button>
+  </div>
+
+  <details class="design">
+    <summary>Kartvizit tasarımını göster</summary>
 
   <div class="faces">
     <div class="face-wrap">
@@ -230,14 +267,8 @@ main { padding-block: 2.5rem 4rem; }
     </div>
   </div>
 
-  <div class="actions">
-    <a class="btn btn-primary" href="yay-muhendislik.vcf" download="Yusuf Yavuz - YAY Mühendislik.vcf">Rehbere kaydet</a>
-    <a class="btn" href="tel:+905441151443">Ara</a>
-    <a class="btn" href="https://wa.me/905441151443?text=Merhaba%2C%20metraj%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn" href="mailto:info@yaymuhendislik.net">E-posta</a>
-    <button class="btn" type="button" id="print">Yazdır</button>
-  </div>
   <p class="print-note">Baskı: 85 × 55 mm, A4 kâğıda 10 adet. 1. sayfa ön yüz, 2. sayfa arka yüzdür; çift taraflı ve “gerçek boyut / %100” ölçekte yazdırın. Kesim işaretlerinden kesin.</p>
+  </details>
 </main>
 
 <div class="sheets" aria-hidden="true">
