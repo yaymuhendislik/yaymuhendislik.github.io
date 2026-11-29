@@ -13,6 +13,23 @@
           mask-image: linear-gradient(to left, #000 35%, transparent 85%);
 }
 h1 { font-size: 104px; }
+.list { margin-top: 40px; }
+.feat {
+  position: relative; z-index: 2; margin-top: 36px; margin-bottom: 34px;
+  background: var(--bg-2); border: 2px solid var(--line); border-left: 8px solid var(--orange);
+  padding: 28px 32px 30px; display: flex; flex-direction: column; gap: 12px;
+}
+.feat-top { display: flex; align-items: center; gap: 16px; font: 500 24px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.badge { background: var(--orange); color: #1d1206; font-weight: 600; padding: 8px 12px; }
+.feat-title { font: 700 54px/1.05 var(--display); }
+.feat-text { font-size: 29px; line-height: 1.38; color: var(--muted); max-width: 820px; }
+.cutplan { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.cut-head { display: flex; justify-content: space-between; font: 500 22px/1 var(--mono); color: var(--muted); }
+.cut-head span:last-child { color: var(--ink); }
+.bar { display: flex; gap: 3px; height: 50px; }
+.bar i { font: 500 21px/50px var(--mono); font-style: normal; text-align: center; background: var(--blue-deep); color: #fff; min-width: 0; }
+.bar i:nth-child(even) { background: #2f6fb4; }
+.bar i.waste { background: repeating-linear-gradient(135deg, var(--orange) 0 5px, transparent 5px 11px); outline: 2px solid var(--orange); outline-offset: -2px; }
 </style>
 </head>
 <body>
@@ -22,17 +39,23 @@ h1 { font-size: 104px; }
 
   <p class="tag">Alüminyum sistemleri</p>
   <h1>Doğramanın metrajı <em>bizden.</em></h1>
-  <p class="lede">Projedeki her pencereyi, kapıyı ve profili tip&nbsp;ve ölçüye göre tek tek çıkarıyoruz.</p>
 
   <ul class="list">
     <li><b>01</b>Pencere, kapı, giydirme cephe</li>
-    <li><b>02</b>Küpeşte ve korkuluk</li>
-    <li><b>03</b>Cam balkon ve duşakabin</li>
-    <li><b>04</b>m², mt ve profil ağırlığı (kg)</li>
-    <li><b>05</b>Cam, aksesuar, fitil miktarı</li>
+    <li><b>02</b>Küpeşte, cam balkon, duşakabin</li>
+    <li><b>03</b>m², mt ve profil ağırlığı (kg)</li>
+    <li><b>04</b>Cam, aksesuar, fitil miktarı</li>
   </ul>
 
-  <div class="chips"><span>Excel cetvel</span><span>PDF liste</span><span>Ölçülü görünüş</span></div>
+  <div class="feat">
+    <p class="feat-top"><span class="badge">Fark</span>Metrajla birlikte</p>
+    <p class="feat-title">Fabrika boy sipariş listesi</p>
+    <p class="feat-text">Hangi profilden kaç boy alacağınızı en az fireyle hesaplıyor, kesim planıyla teslim ediyoruz.</p>
+    <div class="cutplan">
+      <div class="cut-head"><span>Kasa · 6,5 m boy</span><span>×21 boy · fire %5,1</span></div>
+      <div class="bar"><i style="flex:1500">1500</i><i style="flex:1200">1200</i><i style="flex:1200">1200</i><i style="flex:1200">1200</i><i style="flex:1200">1200</i><i class="waste" style="flex:200"></i></div>
+    </div>
+  </div>
 
   <div class="cta">
     <p class="cta-title">Projenizi WhatsApp'tan gönderin, aynı gün fiyat verelim.</p>
