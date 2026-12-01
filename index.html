@@ -217,9 +217,10 @@ section { padding-block: 4.5rem; }
 .work-body { display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1.25rem 1.3rem; }
 .work-body h3 { font-size: 1.45rem; font-weight: 600; }
 .work-body p { color: var(--muted); }
-.work:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; }
-.work:only-child .work-body { justify-content: flex-end; padding: 1.75rem; }
-@media (max-width: 900px) { .works { grid-template-columns: 1fr; } .work:only-child { grid-template-columns: 1fr; } .work:only-child .work-body { padding: 1.1rem 1.25rem 1.3rem; } }
+.work.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; }
+.work.featured .work-body { justify-content: flex-end; padding: 1.75rem; }
+.work-ph { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; color: var(--accent); background-color: var(--sheet); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; background-position: -1px -1px; border-bottom: 1px solid var(--line); }
+@media (max-width: 900px) { .works { grid-template-columns: 1fr; } .work.featured { grid-template-columns: 1fr; } .work.featured .work-body { padding: 1.1rem 1.25rem 1.3rem; } }
 
 /* References */
 .refs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 50rem; }
@@ -371,6 +372,18 @@ section { padding-block: 4.5rem; }
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="facade" viewBox="0 0 320 180">
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M40 150V62h240v88"/><path d="M28 62h264l-12-14H40z"/><path d="M20 150h280"/>
+    <g stroke-width="1.2">
+      <rect x="58" y="76" width="34" height="24"/><rect x="104" y="76" width="34" height="24"/><rect x="182" y="76" width="34" height="24"/><rect x="228" y="76" width="34" height="24"/>
+      <rect x="58" y="112" width="34" height="24"/><rect x="104" y="112" width="34" height="24"/><rect x="182" y="112" width="34" height="24"/><rect x="228" y="112" width="34" height="24"/>
+      <path d="M75 76v24M121 76v24M199 76v24M245 76v24M75 112v24M121 112v24M199 112v24M245 112v24"/>
+      <rect x="146" y="98" width="28" height="52"/><path d="M160 98v52"/><rect x="146" y="76" width="28" height="14"/>
+    </g>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"><path d="M40 166h240M40 161v10M280 161v10"/><path d="M58 70h34M58 66v8M92 66v8"/></g>
+</symbol></defs></svg>
 <main>
   <div class="hero">
     <img class="hero-bg" src="img/pencere-kesit.webp" alt="" width="1095" height="1361" aria-hidden="true">
@@ -594,11 +607,43 @@ section { padding-block: 4.5rem; }
         <h2>Metrajını çıkardığımız projeler</h2>
       </div>
       <div class="works">
-        <article class="work">
+        <article class="work featured">
           <img src="img/akyurt-spor-salonu.webp" alt="Akyurt Spor Salonu mimari görselleştirmesi" width="1600" height="900" loading="lazy">
           <div class="work-body">
             <span class="label">Spor salonu · Akyurt</span>
             <h3>Akyurt Spor Salonu</h3>
+            <p>Alüminyum pencere ve kapı metrajı</p>
+          </div>
+        </article>
+        <article class="work">
+          <svg class="work-ph" viewBox="0 0 320 180" aria-hidden="true"><use href="#facade"/></svg>
+          <div class="work-body">
+            <span class="label">Ortaokul · Akyurt</span>
+            <h3>Akyurt Ortaokulu</h3>
+            <p>Okul binası · Alüminyum pencere ve kapı metrajı</p>
+          </div>
+        </article>
+        <article class="work">
+          <svg class="work-ph" viewBox="0 0 320 180" aria-hidden="true"><use href="#facade"/></svg>
+          <div class="work-body">
+            <span class="label">Meslek lisesi · Elbistan</span>
+            <h3>Elbistan MTAL</h3>
+            <p>Okul binası (32 derslik), Elektrik-Bilişim ve Makine-Metal atölyeleri · Alüminyum pencere ve kapı metrajı</p>
+          </div>
+        </article>
+        <article class="work">
+          <svg class="work-ph" viewBox="0 0 320 180" aria-hidden="true"><use href="#facade"/></svg>
+          <div class="work-body">
+            <span class="label">İlkokul · Nurhak</span>
+            <h3>Nurhak İlkokulu</h3>
+            <p>Alüminyum pencere ve kapı metrajı</p>
+          </div>
+        </article>
+        <article class="work">
+          <svg class="work-ph" viewBox="0 0 320 180" aria-hidden="true"><use href="#facade"/></svg>
+          <div class="work-body">
+            <span class="label">Taziye evi · Nurhak</span>
+            <h3>Nurhak Taziye Evi</h3>
             <p>Alüminyum pencere ve kapı metrajı</p>
           </div>
         </article>
