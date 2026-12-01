@@ -222,7 +222,7 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
       <div class="blk">
         <h2>Elimdeki artıklar <span class="hint">önce bunlar kullanılır</span></h2>
         <div class="rows" id="stock"></div>
-        <div class="btns"><button class="btn quiet" type="button" data-act="addStock">+ Artık ekle</button></div>
+        <div class="btns"><button class="btn quiet" type="button" data-act="addStock" id="addStockBtn">+ Artık ekle</button></div>
       </div>
       <div class="blk">
         <div class="btns">
@@ -270,9 +270,9 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
 <dialog class="limit" id="limitBox" aria-labelledby="limT">
   <div class="lim-in">
     <button class="x lim-x" type="button" aria-label="Kapat" data-act="closeLimit">×</button>
-    <span class="lim-tag">Ücretsiz sürüm · <span class="lim-n"></span> parça</span>
+    <span class="lim-tag">Ücretsiz sürüm · <span class="lim-n"></span> parça · <span class="lim-n"></span> artık</span>
     <h2 id="limT">Bu iş ücretsiz sürüme sığmıyor</h2>
-    <p>Ücretsiz hesaplayıcı en fazla <b><span class="lim-n"></span> parça</b> ile çalışır. Gerçek bir işin listesini bize gönderin, tamamını biz hesaplayalım.</p>
+    <p>Ücretsiz hesaplayıcı en fazla <b><span class="lim-n"></span> parça</b> ve <b><span class="lim-n"></span> artık</b> ile çalışır. Gerçek bir işin listesini bize gönderin, tamamını biz hesaplayalım.</p>
     <ul>
       <li>Tüm profillerin kesim planı, boy boy</li>
       <li>Fabrikaya doğrudan gidecek sipariş listesi</li>
@@ -283,7 +283,7 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
       <a class="btn primary" href="../../#proje-gonder">Projenizi gönderin</a>
       <a class="btn" href="https://wa.me/905441151443?text=Merhaba%2C%20kesim%20listesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp · 0544 115 14 43</a>
     </div>
-    <button class="lim-later" type="button" data-act="closeLimit">Şimdilik <span class="lim-n"></span> parçayla devam et</button>
+    <button class="lim-later" type="button" data-act="closeLimit">Şimdilik ücretsiz sürümle devam et</button>
   </div>
 </dialog>
 
@@ -301,11 +301,12 @@ const SAMPLE = () => ({
       stock: [ { l: 1850, q: 2 }, { l: 950, q: 3 } ] }
   ]
 });
-const rowCount = () => S.profiles.reduce((a, p) => a + p.parts.length, 0);
+const rowCount = (k = 'parts') => S.profiles.reduce((a, p) => a + (p[k] || []).length, 0);
 function enforceLimit() {
-  let left = LIMIT, cut = false;
-  for (const p of S.profiles) { if (p.parts.length > left) { p.parts = p.parts.slice(0, left); cut = true; } left -= p.parts.length; }
-  return cut;
+  for (const k of ['parts', 'stock']) {
+    let left = LIMIT;
+    for (const p of S.profiles) { p[k] = p[k] || []; if (p[k].length > left) p[k] = p[k].slice(0, left); left -= p[k].length; }
+  }
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
@@ -453,6 +454,7 @@ function renderInputs() {
   $('parts').innerHTML = `<div class="row head"><span>Ölçü mm</span><span>Adet</span><span title="İki ucu 45° gönye">45°</span><span>Not</span><span></span></div>` +
     p.parts.map((r, i) => `<div class="row"><input type="number" min="0" inputmode="numeric" aria-label="Ölçü" id="pl${i}" value="${esc(r.l)}" data-list="parts" data-i="${i}" data-k="l"><input type="number" min="0" inputmode="numeric" aria-label="Adet" id="pq${i}" value="${esc(r.q)}" data-list="parts" data-i="${i}" data-k="q"><label class="chk" title="İki ucu 45° gönye"><input type="checkbox" aria-label="45° gönye" ${r.g ? 'checked' : ''} data-list="parts" data-i="${i}" data-k="g"></label><input aria-label="Not" id="pn${i}" value="${esc(r.n || '')}" data-list="parts" data-i="${i}" data-k="n"><button class="x" type="button" aria-label="Satırı sil" data-act="del" data-list="parts" data-i="${i}">×</button></div>`).join('');
   $('addPartBtn').textContent = `+ Parça ekle (${rowCount()}/${LIMIT})`;
+  $('addStockBtn').textContent = `+ Artık ekle (${rowCount('stock')}/${LIMIT})`;
   $('stock').innerHTML = (p.stock.length ? `<div class="row stock head"><span>Ölçü mm</span><span>Adet</span><span></span></div>` : `<p class="hint">Rafta bu profilden artık yoksa boş bırakın.</p>`) +
     p.stock.map((r, i) => `<div class="row stock"><input type="number" min="0" inputmode="numeric" aria-label="Artık ölçüsü" id="sl${i}" value="${esc(r.l)}" data-list="stock" data-i="${i}" data-k="l"><input type="number" min="0" inputmode="numeric" aria-label="Artık adedi" id="sq${i}" value="${esc(r.q)}" data-list="stock" data-i="${i}" data-k="q"><button class="x" type="button" aria-label="Satırı sil" data-act="del" data-list="stock" data-i="${i}">×</button></div>`).join('');
 }
@@ -561,7 +563,9 @@ document.addEventListener('click', e => {
     if (rowCount() >= LIMIT) { showLimit(true); return; }
     p.parts.push({ l: '', q: '', g: false, n: '' }); renderInputs(); $('pl' + (p.parts.length - 1)).focus(); return;
   }
-  else if (a === 'addStock') { p.stock.push({ l: '', q: 1 }); renderInputs(); $('sl' + (p.stock.length - 1)).focus(); return; }
+  else if (a === 'addStock') {
+    if (rowCount('stock') >= LIMIT) { showLimit(true); return; }
+    p.stock.push({ l: '', q: 1 }); renderInputs(); $('sl' + (p.stock.length - 1)).focus(); return; }
   else if (a === 'del') { p[el.dataset.list].splice(+el.dataset.i, 1); if (el.dataset.list === 'parts') showLimit(false); }
   else if (a === 'closeLimit') { showLimit(false); return; }
   else if (a === 'togglePaste') { $('pasteBox').hidden = !$('pasteBox').hidden; if (!$('pasteBox').hidden) $('paste').focus(); return; }
