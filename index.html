@@ -210,6 +210,17 @@ section { padding-block: 4.5rem; }
 .who { display: flex; flex-wrap: wrap; gap: .6rem; }
 .who span { border: 1px solid var(--line); background: var(--surface); padding: .5rem .9rem; font-weight: 500; font-size: .95rem; }
 
+/* Previous work */
+.works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.work { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.work img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.work-body { display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1.25rem 1.3rem; }
+.work-body h3 { font-size: 1.45rem; font-weight: 600; }
+.work-body p { color: var(--muted); }
+.work:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; }
+.work:only-child .work-body { justify-content: flex-end; padding: 1.75rem; }
+@media (max-width: 900px) { .works { grid-template-columns: 1fr; } .work:only-child { grid-template-columns: 1fr; } .work:only-child .work-body { padding: 1.1rem 1.25rem 1.3rem; } }
+
 /* References */
 .refs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 50rem; }
 .ref { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); min-width: 0; }
@@ -353,6 +364,7 @@ section { padding-block: 4.5rem; }
     <nav class="nav" aria-label="Sayfa içi">
       <a href="#hizmetler">Hizmetler</a>
       <a href="#surec">Süreç</a>
+      <a href="#calismalar">Çalışmalar</a>
       <a href="#referanslar">Referanslar</a>
       <a href="#iletisim">İletişim</a>
     </nav>
@@ -569,6 +581,27 @@ section { padding-block: 4.5rem; }
           <span>Alüminyum imalatçıları</span>
           <span>Mekanik taşeronlar</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="dim" role="presentation"></div></div>
+
+  <section id="calismalar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Önceki çalışmalarımız</span>
+        <h2>Metrajını çıkardığımız projeler</h2>
+      </div>
+      <div class="works">
+        <article class="work">
+          <img src="img/akyurt-spor-salonu.webp" alt="Akyurt Spor Salonu mimari görselleştirmesi" width="1600" height="900" loading="lazy">
+          <div class="work-body">
+            <span class="label">Spor salonu · Akyurt</span>
+            <h3>Akyurt Spor Salonu</h3>
+            <p>Alüminyum pencere ve kapı metrajı</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
