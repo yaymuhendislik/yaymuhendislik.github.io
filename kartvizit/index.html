@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yusuf Yavuz · Kartvizit | YAY Mühendislik</title>
+<meta name="description" content="Yusuf Yavuz, Makine Mühendisi · YAY Mühendislik dijital kartviziti. Telefon, e-posta ve adres bilgilerini rehberinize tek dokunuşla kaydedin.">
+<link rel="canonical" href="https://yaymuhendislik.net/kartvizit/">
+<meta name="theme-color" content="#124c8c">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="YAY Mühendislik">
+<meta property="og:url" content="https://yaymuhendislik.net/kartvizit/">
+<meta property="og:title" content="Yusuf Yavuz · YAY Mühendislik">
+<meta property="og:description" content="Makine Mühendisi. Alüminyum ve mekanik tesisat metrajı. Rehbere kaydetmek için dokunun.">
+<meta property="og:image" content="https://yaymuhendislik.net/logo-light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Card is drawn at 85 × 55 mm. Inside a card every size is written in --mm,
+   which is 1/85 of the card width, so the screen preview and the printed card
+   keep identical proportions. */
+:root {
+  --bg: #eef1f3; --surface: #ffffff; --ink: #2b3135; --muted: #5d676e; --line: #c9d0d5;
+  --accent: #124c8c; --accent-ink: #ffffff;
+  --logo-light: block; --logo-dark: none;
+  /* card colors are print colors: they do not change with the theme */
+  --card-paper: #ffffff; --card-blue: #124c8c; --card-ink: #2b3135; --card-orange: #e8861a;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15191c; --surface: #1d2226; --ink: #e4e8eb; --muted: #9aa5ad; --line: #343c42;
+    --accent: #6ea8e8; --accent-ink: #0c1a22; --logo-light: none; --logo-dark: block;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15191c; --surface: #1d2226; --ink: #e4e8eb; --muted: #9aa5ad; --line: #343c42;
+  --accent: #6ea8e8; --accent-ink: #0c1a22; --logo-light: none; --logo-dark: block;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 1rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1 { font-family: var(--display); line-height: 1.1; margin: 0; font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 700; }
+p { margin: 0; }
+
+.wrap {
+  max-width: 64rem; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.label { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; flex-wrap: wrap; }
+.brand { display: flex; }
+.brand img { height: 2.6rem; width: auto; }
+.brand .logo-light { display: var(--logo-light); }
+.brand .logo-dark { display: var(--logo-dark); }
+.top nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.top nav a:hover { color: var(--accent); }
+
+main { padding-block: 1.5rem 4rem; }
+.intro { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1.25rem; max-width: 38rem; }
+.intro p { color: var(--muted); }
+
+.faces { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+.face-wrap { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+
+/* Scanning the card's QR lands here, so the actions come first, as large tap targets. */
+.actions { display: flex; flex-direction: column; gap: .65rem; max-width: 30rem; }
+.act {
+  display: flex; align-items: center; gap: 1rem; width: 100%; padding: .8rem 1.1rem; cursor: pointer;
+  border: 2px solid var(--accent); background: var(--surface); color: var(--ink);
+  font: inherit; text-align: left; text-decoration: none;
+}
+.act svg { flex: none; width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.act svg [fill="currentColor"] { fill: var(--accent); }
+.act span { display: flex; flex-direction: column; min-width: 0; }
+.act strong { font-weight: 600; font-size: 1.08rem; line-height: 1.3; }
+.act small { font-family: var(--mono); font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.act-primary { background: var(--accent); color: var(--accent-ink); }
+.act-primary svg { stroke: var(--accent-ink); }
+.act-primary small { color: inherit; opacity: .85; }
+.act:hover { border-color: var(--ink); }
+
+.design { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.design summary { cursor: pointer; font-weight: 600; color: var(--accent); width: fit-content; }
+.design[open] summary { margin-bottom: 1.25rem; }
+.print-link { font: 600 .95rem var(--body); color: var(--accent); background: none; border: 0; padding: 0; margin-bottom: .35rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.print-note { margin-top: 1.25rem; font-family: var(--mono); font-size: .8rem; color: var(--muted); max-width: 44rem; }
+
+/* ---------- The card ---------- */
+.card {
+  container-type: inline-size;
+  width: 100%; aspect-ratio: 85 / 55; position: relative; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -22px rgba(20, 30, 40, .45);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.face { --mm: calc(100cqw / 85); position: absolute; inset: 0; }
+
+/* Both sides share one layout; only the discipline and the corner tick differ.
+   The QR code encodes https://yaymuhendislik.net/kartvizit/ directly (static, never expires). */
+.side { background: var(--card-paper); color: var(--card-ink); }
+.side .tick { position: absolute; right: 0; top: 0; width: calc(3 * var(--mm)); height: calc(14 * var(--mm)); background: var(--tick); }
+.front { --tick: var(--card-orange); }
+.back { --tick: var(--card-blue); }
+.side .logo { position: absolute; left: calc(6 * var(--mm)); top: calc(6 * var(--mm)); width: calc(38 * var(--mm)); height: auto; }
+.side .disc { position: absolute; left: calc(6 * var(--mm)); right: calc(6 * var(--mm)); top: calc(21 * var(--mm)); }
+.side .disc strong { display: block; font: 700 calc(4.6 * var(--mm)) / 1.1 var(--display); color: var(--card-blue); }
+.side .disc span { display: block; margin-top: calc(1.2 * var(--mm)); font: 400 calc(2 * var(--mm)) / 1.2 var(--mono); letter-spacing: .04em; color: #5d676e; white-space: nowrap; }
+.side .dimline {
+  position: absolute; left: calc(6 * var(--mm)); right: calc(6 * var(--mm)); top: calc(33.5 * var(--mm));
+  height: calc(.25 * var(--mm)); background: var(--card-ink);
+}
+.side .dimline::before, .side .dimline::after {
+  content: ""; position: absolute; top: calc(-1.4 * var(--mm));
+  width: calc(.25 * var(--mm)); height: calc(3 * var(--mm)); background: var(--card-ink); transform: rotate(45deg);
+}
+.side .dimline::before { left: 0; } .side .dimline::after { right: 0; }
+/* Bottom block: name/role on the left, contacts on the right, on one 4-line grid.
+   Every text line sits on a shared baseline: name ↔ e-posta, unvan ↔ şehir. */
+.side .foot {
+  position: absolute; left: calc(6 * var(--mm)); right: calc(6 * var(--mm)); bottom: calc(5.5 * var(--mm));
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: repeat(4, calc(2.9 * var(--mm)));
+  column-gap: calc(3 * var(--mm)); font: 400 calc(2 * var(--mm)) / 1 var(--mono);
+}
+.side .foot > * { align-self: end; white-space: nowrap; }
+.side .foot .name { grid-column: 1; grid-row: 1 / span 2; font: 700 calc(6 * var(--mm)) / 1 var(--display); letter-spacing: -.005em;
+  margin-bottom: calc(-.5 * var(--mm)); /* larger type sits higher in its line box; pull its baseline onto the e-posta line */ }
+.side .foot .role { grid-column: 1; grid-row: 4; font: 500 calc(2.6 * var(--mm)) / 1 var(--body); color: #5d676e; margin-bottom: calc(-.25 * var(--mm)); }
+.side .foot > .row { grid-column: 2; justify-self: stretch; color: inherit; text-decoration: none; }
+.side .foot .web { color: var(--card-blue); font-weight: 500; }
+/* Contact lines: icons share one left edge and the text starts on a second
+   straight edge right after them (left-aligned). */
+.side .foot .row { display: flex; align-items: center; justify-content: flex-start; gap: calc(1.6 * var(--mm)); }
+.side .foot .ico { flex: none; width: calc(2.3 * var(--mm)); height: calc(2.3 * var(--mm)); margin-block: calc(-.5 * var(--mm)); color: var(--card-blue); }
+.side .foot .ico.wa { color: #1a7f45; }
+.side .foot .city { color: #5d676e; }
+.side .qr { position: absolute; right: calc(7 * var(--mm)); top: calc(5.5 * var(--mm)); width: calc(14 * var(--mm)); height: calc(14 * var(--mm)); }
+.side .qr svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Print sheets (A4, 2 × 5 cards) ---------- */
+.sheets { display: none; }
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff !important; color: #000; }
+  .top, main { display: none !important; }
+  .sheets { display: block; }
+  .sheet { width: 210mm; height: 297mm; position: relative; break-after: page; overflow: hidden; }
+  .sheet:last-child { break-after: auto; }
+  .grid {
+    position: absolute; left: 20mm; top: 11mm;
+    display: grid; grid-template-columns: repeat(2, 85mm); grid-auto-rows: 55mm;
+  }
+  .grid .card { width: 85mm; height: 55mm; aspect-ratio: auto; box-shadow: none; }
+  .crop { position: absolute; background: #000; }
+  .crop.h { height: .15mm; width: 6mm; }
+  .crop.v { width: .15mm; height: 6mm; }
+}
+
+@media (max-width: 760px) {
+  .faces { grid-template-columns: 1fr; max-width: 30rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .act, .top nav a { transition: background-color .15s, color .15s, border-color .15s; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="YAY Mühendislik ana sayfa">
+      <img class="logo-light" src="../logo-light.png" alt="YAY Mühendislik" width="1000" height="282">
+      <img class="logo-dark" src="../logo-dark.png" alt="YAY Mühendislik" width="1000" height="282">
+    </a>
+    <nav aria-label="Site"><a href="../">Web sitesine git →</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Yusuf Yavuz</h1>
+    <p>Makine Mühendisi · Alüminyum ve mekanik tesisat metrajı</p>
+  </div>
+
+  <div class="actions">
+    <a class="act act-primary" href="yay-muhendislik.vcf" download="Yusuf Yavuz - YAY Mühendislik.vcf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M19 8v6M16 11h6"/></svg>
+      <span><strong>Rehbere kaydet</strong><small>Yusuf Yavuz · YAY Mühendislik</small></span>
+    </a>
+    <a class="act" href="tel:+905441151443">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg>
+      <span><strong>Ara</strong><small>0 (544) 115 14 43</small></span>
+    </a>
+    <a class="act" href="https://wa.me/905441151443?text=Merhaba%2C%20metraj%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg>
+      <span><strong>WhatsApp</strong><small>Mesaj ya da proje gönderin</small></span>
+    </a>
+    <a class="act" href="mailto:info@yaymuhendislik.net">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+      <span><strong>E-posta</strong><small>info@yaymuhendislik.net</small></span>
+    </a>
+  </div>
+
+  <details class="design">
+    <summary>Kartvizit tasarımını göster</summary>
+
+  <div class="faces">
+    <div class="face-wrap">
+      <span class="label">Ön yüz · Alüminyum</span>
+      <div class="card" id="card-front">
+        <div class="face side front">
+          <span class="tick" aria-hidden="true"></span>
+          <a class="qr" href="./" aria-label="Kartvizit sayfasının QR kodu"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#000" d="M0 0.5h7m2 0h1m1 0h3m3 0h3m2 0h7m-29 1h1m5 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m6 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h1m2 0h3m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m2 0h1m2 0h1m-19 1h1m1 0h5m2 0h4m4 0h1m1 0h1m2 0h5m-26 1h1m2 0h1m5 0h1m2 0h1m2 0h1m1 0h3m1 0h3m3 0h1m-29 1h1m1 0h6m1 0h2m1 0h4m7 0h2m-25 1h1m1 0h4m1 0h3m3 0h1m6 0h1m2 0h1m1 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m1 0h4m2 0h1m1 0h2m1 0h1m5 0h2m-26 1h1m1 0h2m3 0h1m1 0h3m3 0h1m2 0h6m3 0h1m-28 1h4m1 0h1m2 0h1m2 0h1m2 0h2m3 0h7m-27 1h1m2 0h3m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m5 0h1m-27 1h1m1 0h2m1 0h3m3 0h1m4 0h2m1 0h1m2 0h1m1 0h2m-27 1h2m2 0h1m2 0h3m2 0h3m1 0h9m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h2m1 0h2m1 0h4m1 0h1m2 0h1m2 0h2m1 0h1m-27 1h1m1 0h2m3 0h1m1 0h1m3 0h1m2 0h1m7 0h1m2 0h1m-28 1h1m5 0h3m1 0h2m2 0h4m1 0h6m1 0h3m-21 1h5m3 0h3m1 0h1m3 0h5m-29 1h7m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m1 0h1m2 0h3m2 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m6 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h2m1 0h7m-28 1h1m5 0h1m4 0h3m6 0h1m1 0h4m1 0h1m-28 1h7m1 0h5m1 0h4m1 0h1m1 0h2m2 0h2"/></svg></a>
+          <img class="logo" src="../logo-light.png" alt="YAY Mühendislik" width="1000" height="282">
+          <div class="disc"><strong>Alüminyum Sistemleri Metrajı</strong><span>Pencere · Kapı · Giydirme cephe · Küpeşte</span></div>
+          <span class="dimline" aria-hidden="true"></span>
+          <div class="foot">
+            <strong class="name">Yusuf Yavuz</strong>
+            <span class="role">Makine Mühendisi</span>
+            <a class="row" href="tel:+905441151443"><svg class="ico wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg><span>0 (544) 115 14 43</span></a>
+            <a class="row" href="mailto:info@yaymuhendislik.net"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="E-posta"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>info@yaymuhendislik.net</span></a>
+            <a class="row web" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Web"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>yaymuhendislik.net</span></a>
+            <span class="row city"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Adres"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Ergani / Diyarbakır</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="face-wrap">
+      <span class="label">Arka yüz · Mekanik</span>
+      <div class="card" id="card-back">
+        <div class="face side back">
+          <span class="tick" aria-hidden="true"></span>
+          <a class="qr" href="./" aria-label="Kartvizit sayfasının QR kodu"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#000" d="M0 0.5h7m2 0h1m1 0h3m3 0h3m2 0h7m-29 1h1m5 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m6 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h1m2 0h3m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m2 0h1m2 0h1m-19 1h1m1 0h5m2 0h4m4 0h1m1 0h1m2 0h5m-26 1h1m2 0h1m5 0h1m2 0h1m2 0h1m1 0h3m1 0h3m3 0h1m-29 1h1m1 0h6m1 0h2m1 0h4m7 0h2m-25 1h1m1 0h4m1 0h3m3 0h1m6 0h1m2 0h1m1 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m1 0h4m2 0h1m1 0h2m1 0h1m5 0h2m-26 1h1m1 0h2m3 0h1m1 0h3m3 0h1m2 0h6m3 0h1m-28 1h4m1 0h1m2 0h1m2 0h1m2 0h2m3 0h7m-27 1h1m2 0h3m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m5 0h1m-27 1h1m1 0h2m1 0h3m3 0h1m4 0h2m1 0h1m2 0h1m1 0h2m-27 1h2m2 0h1m2 0h3m2 0h3m1 0h9m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h2m1 0h2m1 0h4m1 0h1m2 0h1m2 0h2m1 0h1m-27 1h1m1 0h2m3 0h1m1 0h1m3 0h1m2 0h1m7 0h1m2 0h1m-28 1h1m5 0h3m1 0h2m2 0h4m1 0h6m1 0h3m-21 1h5m3 0h3m1 0h1m3 0h5m-29 1h7m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m1 0h1m2 0h3m2 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m6 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h2m1 0h7m-28 1h1m5 0h1m4 0h3m6 0h1m1 0h4m1 0h1m-28 1h7m1 0h5m1 0h4m1 0h1m1 0h2m2 0h2"/></svg></a>
+          <img class="logo" src="../logo-light.png" alt="YAY Mühendislik" width="1000" height="282">
+          <div class="disc"><strong>Mekanik Tesisat Metrajı</strong><span>Sıhhi · Isıtma-soğutma · Havalandırma · Yangın</span></div>
+          <span class="dimline" aria-hidden="true"></span>
+          <div class="foot">
+            <strong class="name">Yusuf Yavuz</strong>
+            <span class="role">Makine Mühendisi</span>
+            <a class="row" href="tel:+905441151443"><svg class="ico wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp" role="img"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.5-2.5l.8-1-1-1.9z" fill="currentColor" stroke-width="1"/></svg><span>0 (544) 115 14 43</span></a>
+            <a class="row" href="mailto:info@yaymuhendislik.net"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="E-posta"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>info@yaymuhendislik.net</span></a>
+            <a class="row web" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Web"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>yaymuhendislik.net</span></a>
+            <span class="row city"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Adres"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Ergani / Diyarbakır</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="print-note"><button class="print-link" type="button" id="print">Kartvizitleri yazdır</button><br>Baskı: 85 × 55 mm, A4 kâğıda 10 adet. 1. sayfa ön yüz, 2. sayfa arka yüzdür; çift taraflı ve “gerçek boyut / %100” ölçekte yazdırın. Kesim işaretlerinden kesin.</p>
+  </details>
+</main>
+
+<div class="sheets" aria-hidden="true">
+  <div class="sheet sheet-front"><div class="grid"></div></div>
+  <div class="sheet sheet-back"><div class="grid"></div></div>
+</div>
+
+<script>
+(function () {
+  // Fill each A4 sheet with 10 copies of a face and add crop marks around the 2 × 5 grid.
+  var COLS = 2, ROWS = 5, W = 85, H = 55, LEFT = 20, TOP = 11, GAP = 3.5, LEN = 5;
+  function fill(sheetSel, cardId) {
+    var sheet = document.querySelector(sheetSel), grid = sheet.querySelector('.grid');
+    var src = document.getElementById(cardId);
+    for (var i = 0; i < COLS * ROWS; i++) {
+      var c = src.cloneNode(true);
+      c.removeAttribute('id');
+      c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+      grid.appendChild(c);
+    }
+    function mark(cls, x, y) {
+      var m = document.createElement('span');
+      m.className = 'crop ' + cls;
+      m.style.left = x + 'mm'; m.style.top = y + 'mm';
+      sheet.appendChild(m);
+    }
+    var r, c2;
+    for (r = 0; r <= ROWS; r++) {
+      var y = TOP + r * H;
+      mark('h', LEFT - GAP - LEN, y);
+      mark('h', LEFT + COLS * W + GAP, y);
+    }
+    for (c2 = 0; c2 <= COLS; c2++) {
+      var x = LEFT + c2 * W;
+      mark('v', x, TOP - GAP - LEN);
+      mark('v', x, TOP + ROWS * H + GAP);
+    }
+  }
+  fill('.sheet-front', 'card-front');
+  fill('.sheet-back', 'card-back');
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>
