@@ -160,8 +160,25 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
   .sticky a { color: var(--bg); font-family: var(--body); font-weight: 600; }
 }
 @media (max-width: 480px) {
-  .fields { grid-template-columns: minmax(0, 1fr); }
-  .row { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr) 2.4rem minmax(0, 1fr) 36px; }
+  .intro { padding-block: 1.25rem 1rem; }
+  .lede { font-size: .97rem; }
+  .blk { padding: .9rem .9rem 1rem; }
+  .fields { gap: .6rem .5rem; }
+  .field { font-size: .78rem; line-height: 1.3; align-content: end; }
+  input, select { padding: .45rem .5rem; }
+  .btns .btn { flex: 1 1 auto; }
+  .btn { min-height: 44px; padding: .45rem .75rem; font-size: .92rem; }
+  .rows { gap: .55rem; }
+  .row:not(.stock) { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr) 2.6rem 36px; row-gap: .25rem; }
+  .row:not(.stock):not(.head) > :nth-child(4) { grid-column: 1 / -1; grid-row: 2; font-size: 14px; padding: .35rem .5rem; background: transparent; }
+  .row.head:not(.stock) span:nth-child(4) { display: none; }
+  .x { width: 36px; }
+  .figs .fig { flex-basis: 9rem; padding: .65rem .8rem; }
+  .fig b { font-size: 1.55rem; }
+  th:nth-child(5), td:nth-child(5) { display: none; }
+  .card-h { padding: .75rem .9rem; }
+  .plan { padding: .8rem .9rem 1rem; }
+  .cta { padding: 1.1rem .9rem; }
   .cut { grid-template-columns: minmax(0, 1fr); }
   .cut-n { text-align: left; display: flex; gap: .5rem; align-items: baseline; }
   .cut-d { grid-column: 1; }
@@ -194,10 +211,10 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
       <div class="blk">
         <h2>Kesim ayarları</h2>
         <div class="fields">
-          <label class="field">Testere payı (mm)<input id="kerf" type="number" min="0" step="0.5" inputmode="decimal"></label>
-          <label class="field">Uç kesimi, her uçtan (mm)<input id="trim" type="number" min="0" step="1" inputmode="numeric"></label>
-          <label class="field">Artık sayılan en kısa parça (mm)<input id="minArtik" type="number" min="0" step="50" inputmode="numeric"></label>
-          <label class="field">Profil fiyatı (₺/kg, isteğe bağlı)<input id="price" type="number" min="0" step="1" inputmode="decimal" placeholder="boş"></label>
+          <label class="field">Testere payı, mm<input id="kerf" type="number" min="0" step="0.5" inputmode="decimal"></label>
+          <label class="field">Uç kesimi (her uç), mm<input id="trim" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="field">En kısa artık, mm<input id="minArtik" type="number" min="0" step="50" inputmode="numeric"></label>
+          <label class="field">Fiyat ₺/kg (isteğe bağlı)<input id="price" type="number" min="0" step="1" inputmode="decimal" placeholder="boş"></label>
         </div>
       </div>
       <div class="blk">
@@ -448,8 +465,8 @@ function renderInputs() {
     <label class="field">Profil adı<input id="pname" value="${esc(p.name)}" data-pf="name"></label>
     <label class="field">Boy uzunluğu<select id="pboySel" data-pf="boySel">${[6000, 6500, 7000].map(v => `<option value="${v}" ${Number(p.boy) === v ? 'selected' : ''}>${nf(v / 1000, 1)} m</option>`).join('')}<option value="x" ${std ? '' : 'selected'}>Diğer</option></select></label>
     <label class="field" ${std ? 'hidden' : ''} id="pboyWrap">Boy (mm)<input id="pboy" type="number" min="500" step="10" value="${esc(p.boy)}" data-pf="boy"></label>
-    <label class="field">Birim ağırlık (kg/m)<input id="pkgm" type="number" min="0" step="0.01" value="${esc(p.kgm ?? '')}" placeholder="boş" data-pf="kgm"></label>
-    <label class="field">Profil eni, gönye için (mm)<input id="pd" type="number" min="0" step="1" value="${esc(p.d ?? '')}" placeholder="boş" data-pf="d"></label>
+    <label class="field">Ağırlık, kg/m<input id="pkgm" type="number" min="0" step="0.01" value="${esc(p.kgm ?? '')}" placeholder="boş" data-pf="kgm"></label>
+    <label class="field">Profil eni (gönye), mm<input id="pd" type="number" min="0" step="1" value="${esc(p.d ?? '')}" placeholder="boş" data-pf="d"></label>
     <div class="btns" style="align-self:end"><button class="btn quiet" type="button" data-act="delProfile" ${S.profiles.length < 2 ? 'disabled' : ''}>Profili sil</button></div>`;
   $('parts').innerHTML = `<div class="row head"><span>Ölçü mm</span><span>Adet</span><span title="İki ucu 45° gönye">45°</span><span>Not</span><span></span></div>` +
     p.parts.map((r, i) => `<div class="row"><input type="number" min="0" inputmode="numeric" aria-label="Ölçü" id="pl${i}" value="${esc(r.l)}" data-list="parts" data-i="${i}" data-k="l"><input type="number" min="0" inputmode="numeric" aria-label="Adet" id="pq${i}" value="${esc(r.q)}" data-list="parts" data-i="${i}" data-k="q"><label class="chk" title="İki ucu 45° gönye"><input type="checkbox" aria-label="45° gönye" ${r.g ? 'checked' : ''} data-list="parts" data-i="${i}" data-k="g"></label><input aria-label="Not" id="pn${i}" value="${esc(r.n || '')}" data-list="parts" data-i="${i}" data-k="n"><button class="x" type="button" aria-label="Satırı sil" data-act="del" data-list="parts" data-i="${i}">×</button></div>`).join('');
