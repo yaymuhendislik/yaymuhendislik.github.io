@@ -1,6 +1,23 @@
-<title>Boy ve Fire Hesaplayıcı</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Alüminyum profil parça ölçülerini girin; kaç boy sipariş vereceğinizi, kesim planını ve fireyi hemen görün. Elinizdeki artıklar önce kullanılır.">
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boy ve Fire Hesaplayıcı · Alüminyum Profil Kesim Planı | YAY Mühendislik</title>
+<meta name="description" content="Alüminyum profil parça ölçülerini girin; kaç boy sipariş vereceğinizi, kesim planını ve fireyi hemen görün. Gönye kesimler iç içe yerleşir, elinizdeki artıklar önce kullanılır. Ücretsiz.">
+<link rel="canonical" href="https://yaymuhendislik.net/araclar/boy-fire/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#124c8c">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="YAY Mühendislik">
+<meta property="og:url" content="https://yaymuhendislik.net/araclar/boy-fire/">
+<meta property="og:title" content="Boy ve fire hesaplayıcı · YAY Mühendislik">
+<meta property="og:description" content="Parça ölçülerini girin; kaç boy profil sipariş edeceğinizi ve fireyi hemen görün.">
+<meta property="og:image" content="https://yaymuhendislik.net/logo-light.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -35,8 +52,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .top { border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .8rem; flex-wrap: wrap; }
-.brand { font: 700 1.35rem var(--display); color: var(--ink); text-decoration: none; }
-.brand b { color: var(--accent); }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand img { height: 2.6rem; width: auto; max-width: 100%; }
+.brand .logo-dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .logo-light { display: none; } :root:not([data-theme="light"]) .brand .logo-dark { display: block; } }
+:root[data-theme="dark"] .brand .logo-light { display: none; } :root[data-theme="dark"] .brand .logo-dark { display: block; }
 .intro { padding-block: 2rem 1.5rem; display: grid; gap: .6rem; max-width: 46rem; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
 .lede { color: var(--muted); font-size: 1.05rem; }
@@ -56,10 +76,16 @@ input[type=number] { font-family: var(--mono); text-align: right; }
 .tab[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tab.add { color: var(--accent); border-style: dashed; }
 .rows { display: grid; gap: .35rem; }
-.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.4fr) 40px; gap: .35rem; align-items: center; }
+.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) 3rem minmax(0, 1.4fr) 40px; gap: .35rem; align-items: center; }
 .row.stock { grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) 40px; }
 .row.head { font-size: .75rem; color: var(--muted); }
 .row.head span:nth-child(-n+2) { text-align: right; padding-right: .6rem; }
+.row.head span:nth-child(3) { text-align: center; }
+.chk { display: grid; place-items: center; height: 40px; cursor: pointer; }
+.chk input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.limit { border: 2px solid var(--spring); background: var(--spring-bg); padding: .9rem 1rem; display: grid; gap: .5rem; }
+.limit b { font: 600 1.1rem var(--display); }
+.limit p { font-size: .92rem; }
 .row input { padding: .45rem .5rem; }
 .x { width: 40px; height: 40px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1.2rem; }
 .x:hover { color: var(--hot); }
@@ -70,8 +96,8 @@ input[type=number] { font-family: var(--mono); text-align: right; }
 .btn.quiet { border-color: var(--line); color: var(--muted); font-weight: 500; }
 .err { color: var(--hot); font-size: .88rem; }
 .err:empty { display: none; }
-.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.fig { background: var(--surface); padding: .8rem 1rem; display: grid; gap: .1rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { flex: 1 1 8.5rem; background: var(--surface); padding: .8rem 1rem; display: grid; gap: .1rem; align-content: start; }
 .fig span { font-size: .8rem; color: var(--muted); }
 .fig b { font: 600 clamp(1.5rem, 3vw, 2rem)/1.1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fig b.hot { color: var(--hot); }
@@ -100,6 +126,7 @@ tfoot td { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 500;
 .seg { height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; font: 500 .72rem var(--mono); white-space: nowrap; border-right: 2px solid var(--surface); }
 .seg.p { background: var(--accent); color: var(--accent-ink); }
 .seg.p:nth-child(even) { background: var(--accent-2); }
+.seg.m { clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); border-right: 0; margin-right: -5px; }
 .seg.t { background: var(--trim); border-right-color: transparent; }
 .seg.a { background: var(--spring-bg); color: var(--spring); border-right: 0; box-shadow: inset 0 0 0 2px var(--spring); }
 .seg.f { background: repeating-linear-gradient(135deg, var(--hot) 0 2px, transparent 2px 6px); color: var(--hot); border-right: 0; }
@@ -123,7 +150,7 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
 }
 @media (max-width: 480px) {
   .fields { grid-template-columns: minmax(0, 1fr); }
-  .row { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr) minmax(0, 1fr) 36px; }
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr) 2.4rem minmax(0, 1fr) 36px; }
   .cut { grid-template-columns: minmax(0, 1fr); }
   .cut-n { text-align: left; display: flex; gap: .5rem; align-items: baseline; }
   .cut-d { grid-column: 1; }
@@ -135,10 +162,14 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
   body { background: #fff; }
 }
 </style>
-
+</head>
+<body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="https://yaymuhendislik.net/"><b>YAY</b> Mühendislik</a>
-  <a class="btn quiet" href="https://yaymuhendislik.net/#proje-gonder">Proje gönder</a>
+  <a class="brand" href="../../" aria-label="YAY Mühendislik ana sayfa">
+    <img class="logo-light" src="../../logo-light.png" alt="YAY Mühendislik" width="1000" height="282">
+    <img class="logo-dark" src="../../logo-dark.png" alt="YAY Mühendislik" width="1000" height="282">
+  </a>
+  <a class="btn quiet" href="../../#proje-gonder">Proje gönder</a>
 </div></header>
 
 <main class="wrap">
@@ -167,7 +198,7 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
         <h2>Parçalar <span class="hint" id="pcount"></span></h2>
         <div class="rows" id="parts"></div>
         <div class="btns">
-          <button class="btn quiet" type="button" data-act="addPart">+ Parça ekle</button>
+          <button class="btn quiet" type="button" data-act="addPart" id="addPartBtn">+ Parça ekle</button>
           <button class="btn quiet" type="button" data-act="togglePaste">Excel'den yapıştır</button>
         </div>
         <div id="pasteBox" hidden>
@@ -175,6 +206,14 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
           <div class="btns" style="margin-top:.5rem"><button class="btn primary" type="button" data-act="doPaste">Listeye ekle</button><span class="hint">Excel'den iki ya da üç sütunu kopyalayıp buraya yapıştırın.</span></div>
         </div>
         <p class="err" id="perr"></p>
+        <div class="limit" id="limitBox" hidden>
+          <b>Ücretsiz sürümde en fazla <span class="lim-n"></span> parça</b>
+          <p>Daha uzun listeleri biz hesaplayalım. Projenizi ya da parça listenizi gönderin; tüm kesim planını ve fabrika sipariş listesini hazırlayıp dönelim.</p>
+          <div class="btns">
+            <a class="btn primary" href="../../#proje-gonder">Projenizi gönderin</a>
+            <a class="btn" href="https://wa.me/905441151443?text=Merhaba%2C%20kesim%20listesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp ile yazın</a>
+          </div>
+        </div>
       </div>
       <div class="blk">
         <h2>Elimdeki artıklar <span class="hint">önce bunlar kullanılır</span></h2>
@@ -210,7 +249,7 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
         <h2>Bütün projenin listesini biz çıkaralım</h2>
         <p>Mimari projeyi gönderin. Tüm doğramaların kesim planını, cam listesini ve fabrika sipariş listesini hazırlayıp aynı gün dönelim.</p>
         <div class="btns">
-          <a class="btn primary" href="https://yaymuhendislik.net/#proje-gonder">Proje gönder</a>
+          <a class="btn primary" href="../../#proje-gonder">Proje gönder</a>
           <a class="btn" href="https://wa.me/905441151443?text=Merhaba%2C%20kesim%20listesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp · 0544 115 14 43</a>
         </div>
       </div>
@@ -221,38 +260,33 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
 <div class="wrap notes">
   <div><h3>Nasıl hesaplar?</h3><p>Her boy, en az fire kalacak şekilde parçalarla doldurulur. Birkaç yöntem denenir ve en az boy gerektiren plan seçilir. Her kesimde testere payı, boyun iki ucunda da uç kesimi düşülür.</p></div>
   <div><h3>Artık ve fire farkı</h3><p>Boydan kalan parça, belirlediğiniz en kısa ölçüden uzunsa <b>artık</b> sayılır ve rafa kaldırılır. Daha kısa parçalar, testere payı ve uç kesimleri <b>fire</b>dir.</p></div>
-  <div><h3>Gönye kesimler</h3><p>Ölçüleri parçanın en uzun kenarından girin. Atölyeye vermeden önce ölçü, adet ve profil kodlarını kontrol edin.</p></div>
+  <div><h3>Gönye kesimler</h3><p>İki ucu 45° kesilen parçalarda <b>45°</b> kutusunu işaretleyin, profil enini girin. Gönyeli parçalar ters çevrilerek iç içe dizilir, her parçada profil eni kadar kazanılır. Ölçüyü uzun kenardan girin.</p></div>
 </div>
 
 <div class="sticky" id="sticky"><span id="stickyTxt"></span><a href="#figs">Sonuç ↑</a></div>
 
 <script>
 {
-const KEY = 'yay-boy-fire-v1';
+const KEY = 'yay-boy-fire-v2';
+const LIMIT = 2; /* ücretsiz sürümde toplam parça satırı */
 const SAMPLE = () => ({
   kerf: 4, trim: 10, minArtik: 500, price: '', active: 0,
   profiles: [
-    { name: 'Kasa', boy: 6500, kgm: 1.15, parts: [
-      { l: 1500, q: 24, n: 'P-01 dikey' }, { l: 1200, q: 24, n: 'P-01 yatay' },
-      { l: 1500, q: 12, n: 'P-02 dikey' }, { l: 900, q: 12, n: 'P-02 yatay' },
-      { l: 2200, q: 6, n: 'K-01 dikey' }, { l: 1100, q: 6, n: 'K-01 yatay' },
-      { l: 600, q: 36, n: 'V-01' } ],
-      stock: [ { l: 1850, q: 2 }, { l: 950, q: 3 } ] },
-    { name: 'Kanat', boy: 6500, kgm: 1.05, parts: [
-      { l: 1440, q: 24, n: 'P-01 dikey' }, { l: 560, q: 24, n: 'P-01 yatay' },
-      { l: 1440, q: 12, n: 'P-02 dikey' }, { l: 410, q: 12, n: 'P-02 yatay' },
-      { l: 2140, q: 6, n: 'K-01 dikey' }, { l: 1040, q: 6, n: 'K-01 yatay' } ], stock: [] },
-    { name: 'Cam çıtası', boy: 6000, kgm: 0.25, parts: [
-      { l: 1360, q: 48, n: 'P-01' }, { l: 480, q: 48, n: 'P-01' },
-      { l: 1360, q: 24, n: 'P-02' }, { l: 330, q: 24, n: 'P-02' } ], stock: [] }
+    { name: 'Kasa', boy: 6500, kgm: 1.15, d: 60, parts: [
+      { l: 1500, q: 24, g: true, n: 'P-01 dikey' }, { l: 1200, q: 24, g: true, n: 'P-01 yatay' } ],
+      stock: [ { l: 1850, q: 2 }, { l: 950, q: 3 } ] }
   ]
 });
+const rowCount = () => S.profiles.reduce((a, p) => a + p.parts.length, 0);
+function enforceLimit() {
+  let left = LIMIT, cut = false;
+  for (const p of S.profiles) { if (p.parts.length > left) { p.parts = p.parts.slice(0, left); cut = true; } left -= p.parts.length; }
+  return cut;
+}
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-const hotData = window.claude?.hot?.data;
-if (hotData && hotData.profiles) S = hotData;
 if (!S || !Array.isArray(S.profiles) || !S.profiles.length) S = SAMPLE();
-window.claude?.hot?.snapshot?.(() => S);
+enforceLimit();
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -260,16 +294,27 @@ const nf = (v, d = 0) => Number(v).toLocaleString('tr-TR', { minimumFractionDigi
 const num = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : 0; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const P = () => S.profiles[S.active] || S.profiles[0];
+document.querySelectorAll('.lim-n').forEach(el => el.textContent = LIMIT);
 
-/* ---------- optimisation ---------- */
-function knapFill(cnt, c, kerf) {
+/* ---------- optimisation ----------
+   A piece is a key: +l for a square cut, -l for a piece mitred 45° at both ends.
+   Mitred pieces are laid alternately (long edge up, long edge down) so neighbours
+   share one diagonal cut: each costs l - d of bar plus one diagonal kerf (kerf·√2),
+   and a bar holding any mitred piece loses one extra d at the start of the run. */
+function makeG(kerf, d) {
+  const kM = Math.round(kerf * Math.SQRT2 * 10) / 10;
+  const eff = x => x > 0 ? x : -x - d;              // material actually in the piece
+  const W = x => x > 0 ? x + kerf : -x - d + kM;    // bar length it consumes
+  return { d, eff, W, Wi: x => Math.ceil(W(x)) };
+}
+function knapFill(cnt, c, G, keys) {
   const arr = [];
-  for (const [l, n] of cnt) {
-    if (n <= 0) continue;
-    const s = l + kerf; let m = Math.min(n, Math.floor(c / s)), k = 1;
-    while (m > 0) { const t = Math.min(k, m); arr.push([l, t, s * t]); m -= t; k *= 2; }
+  for (const [x, n] of cnt) {
+    if (n <= 0 || (keys === 'sq' && x < 0)) continue;
+    const s = G.Wi(x); let m = Math.min(n, Math.floor(c / s)), k = 1;
+    while (m > 0) { const t = Math.min(k, m); arr.push([x, t, s * t]); m -= t; k *= 2; }
   }
-  if (!arr.length) return [];
+  if (!arr.length || c <= 0) return [];
   const reach = new Uint8Array(c + 1), from = new Int32Array(c + 1).fill(-1); reach[0] = 1;
   for (let i = 0; i < arr.length; i++) { const w = arr[i][2]; for (let x = c; x >= w; x--) if (!reach[x] && reach[x - w]) { reach[x] = 1; from[x] = i; } }
   let x = c; while (x > 0 && !reach[x]) x--;
@@ -277,83 +322,98 @@ function knapFill(cnt, c, kerf) {
   while (x > 0) { const it = arr[from[x]]; for (let j = 0; j < it[1]; j++) out.push(it[0]); x -= it[2]; }
   return out;
 }
-function viaKnap(lens, stocks, cap, kerf) {
+function bestFill(cnt, c, G) {
+  const fill = pcs => pcs.reduce((a, x) => a + G.Wi(x), 0) + (pcs.some(x => x < 0) ? G.d : 0);
+  const a = knapFill(cnt, c, G, 'sq');
+  if (![...cnt].some(([x, n]) => x < 0 && n > 0)) return a;
+  const b = knapFill(cnt, Math.floor(c - G.d), G, 'all');
+  return fill(b) > fill(a) ? b : a;
+}
+function viaKnap(lens, stocks, cap, G) {
   const cnt = new Map(); lens.forEach(l => cnt.set(l, (cnt.get(l) || 0) + 1));
   let left = lens.length; const bins = [];
   const take = pcs => { pcs.forEach(l => cnt.set(l, cnt.get(l) - 1)); left -= pcs.length; };
   for (const st of [...stocks].sort((a, b) => b.cap - a.cap)) {
-    if (!left) break; const pcs = knapFill(cnt, st.cap, kerf);
+    if (!left) break; const pcs = bestFill(cnt, st.cap, G);
     if (pcs.length) { take(pcs); bins.push({ src: 'a', len: st.len, pcs }); }
   }
-  while (left > 0) { const pcs = knapFill(cnt, cap, kerf); if (!pcs.length) break; take(pcs); bins.push({ src: 'n', pcs }); }
+  while (left > 0) { const pcs = bestFill(cnt, cap, G); if (!pcs.length) break; take(pcs); bins.push({ src: 'n', pcs }); }
   return bins;
 }
-function viaBest(lens, stocks, cap, kerf, pickLarge) {
+function viaBest(lens, stocks, cap, G, pickLarge) {
   const free = [...stocks].sort((a, b) => a.cap - b.cap), bins = [];
-  for (const l of lens) {
-    const s = l + kerf; let best = null;
-    for (const b of bins) if (b.rem >= s && (!best || b.rem < best.rem)) best = b;
+  const need = (b, x) => G.W(x) + (x < 0 && !b.m ? G.d : 0);
+  for (const x of lens) {
+    let best = null;
+    for (const b of bins) { const s = need(b, x); if (b.rem >= s && (!best || b.rem - s < best.rem - need(best, x))) best = b; }
     if (!best) {
-      const fits = free.filter(f => f.cap >= s);
+      const s = G.W(x) + (x < 0 ? G.d : 0), fits = free.filter(f => f.cap >= s);
       if (fits.length) { const f = pickLarge ? fits[fits.length - 1] : fits[0]; free.splice(free.indexOf(f), 1); best = { src: 'a', len: f.len, rem: f.cap, pcs: [] }; }
       else best = { src: 'n', rem: cap, pcs: [] };
       bins.push(best);
     }
-    best.rem -= s; best.pcs.push(l);
+    best.rem -= need(best, x); if (x < 0) best.m = true; best.pcs.push(x);
   }
   return bins;
 }
-function evaluate(bins, p, cfg) {
-  let nNew = 0, scrap = 0, artik = 0, stockUsed = 0, maxLeft = 0; const leftovers = [];
+function evaluate(bins, p, cfg, G) {
+  let nNew = 0, scrap = 0, artik = 0, stockUsed = 0, maxLeft = 0;
   for (const b of bins) {
-    const sum = b.pcs.reduce((a, l) => a + l, 0), n = b.pcs.length;
+    const sum = b.pcs.reduce((a, x) => a + G.eff(x), 0), m = b.pcs.some(x => x < 0);
+    const used = b.pcs.reduce((a, x) => a + G.W(x), 0) + (m ? G.d : 0);
     const len = b.src === 'n' ? p.boy : b.len, trims = b.src === 'n' ? 2 * cfg.trim : cfg.trim;
     if (b.src === 'n') nNew++; else stockUsed += len;
-    b.len = len; b.sum = sum; b.trims = trims;
-    const left = Math.max(0, len - trims - sum - cfg.kerf * n);
+    b.len = len; b.sum = sum; b.trims = trims; b.m = m;
+    const left = Math.max(0, Math.floor(len - trims - used));
     b.left = left; b.reuse = left >= cfg.minArtik && left > 0;
-    if (b.reuse) { artik += left; leftovers.push(left); }
+    if (b.reuse) artik += left;
     scrap += len - sum - (b.reuse ? left : 0);
     maxLeft = Math.max(maxLeft, left);
   }
-  return { bins, nNew, scrap, artik, stockUsed, maxLeft, leftovers };
+  return { bins, nNew, scrap, artik, stockUsed, maxLeft };
 }
 const better = (a, b) => !b || a.nNew < b.nNew || (a.nNew === b.nNew && (a.scrap < b.scrap - 1e-6 || (Math.abs(a.scrap - b.scrap) < 1e-6 && a.maxLeft > b.maxLeft)));
 function solve(p, cfg) {
-  const kerf = cfg.kerf, cap = Math.floor(p.boy - 2 * cfg.trim + kerf), lens = [], tooLong = new Set();
+  const kerf = cfg.kerf, d = Math.max(0, Math.round(num(p.d))), G = makeG(kerf, d);
+  const cap = Math.floor(p.boy - 2 * cfg.trim + kerf), lens = [], tooLong = new Set(), noD = new Set();
   for (const r of p.parts) {
     const l = Math.round(num(r.l)), q = Math.floor(num(r.q));
     if (l <= 0 || q <= 0) continue;
-    if (l + kerf > cap) { tooLong.add(l); continue; }
-    for (let i = 0; i < q && lens.length < 5000; i++) lens.push(l);
+    let x = l;
+    if (r.g) { if (d > 0 && l > 2 * d) x = -l; else noD.add(l); }
+    if (G.W(x) + (x < 0 ? d : 0) > cap) { tooLong.add(l); continue; }
+    for (let i = 0; i < q && lens.length < 5000; i++) lens.push(x);
   }
   const stocks = [];
   for (const r of p.stock || []) {
     const l = Math.round(num(r.l)), q = Math.floor(num(r.q));
     for (let i = 0; i < q && i < 500; i++) { const c = Math.floor(l - cfg.trim + kerf); if (c > kerf) stocks.push({ len: l, cap: c }); }
   }
-  if (!lens.length) return { empty: true, tooLong: [...tooLong], need: 0 };
-  lens.sort((a, b) => b - a);
+  if (!lens.length) return { empty: true, tooLong: [...tooLong], noD: [...noD], need: 0 };
+  lens.sort((a, b) => G.W(b) - G.W(a));
   let best = null;
-  const tryBins = bins => { const r = evaluate(bins, p, cfg); if (better(r, best)) best = r; };
-  if (lens.length <= 1500) tryBins(viaKnap(lens, stocks, cap, kerf));
-  tryBins(viaBest(lens, stocks, cap, kerf, false));
-  tryBins(viaBest(lens, stocks, cap, kerf, true));
+  const tryBins = bins => { const r = evaluate(bins, p, cfg, G); if (better(r, best)) best = r; };
+  if (lens.length <= 1500) tryBins(viaKnap(lens, stocks, cap, G));
+  tryBins(viaBest(lens, stocks, cap, G, false));
+  tryBins(viaBest(lens, stocks, cap, G, true));
   const t0 = performance.now(); let seed = 12345;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   while (performance.now() - t0 < 60) {
-    const sh = lens.map(l => [l * (1 + rnd() * .2), l]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-    tryBins(viaBest(sh, stocks, cap, kerf, rnd() < .5));
+    const sh = lens.map(x => [G.W(x) * (1 + rnd() * .2), x]).sort((a, b) => b[0] - a[0]).map(v => v[1]);
+    tryBins(viaBest(sh, stocks, cap, G, rnd() < .5));
   }
-  best.need = lens.reduce((a, l) => a + l, 0);
-  best.pieces = lens.length; best.tooLong = [...tooLong];
-  best.lb = Math.max(0, Math.ceil((lens.reduce((a, l) => a + l + kerf, 0) - stocks.reduce((a, s) => a + s.cap, 0)) / cap));
+  best.G = G;
+  best.need = lens.reduce((a, x) => a + G.eff(x), 0);
+  best.pieces = lens.length; best.tooLong = [...tooLong]; best.noD = [...noD];
+  best.saved = lens.reduce((a, x) => a + (x < 0 ? d : 0), 0) - best.bins.filter(b => b.m).length * d;
+  best.lb = Math.max(0, Math.ceil((lens.reduce((a, x) => a + G.W(x), 0) + (lens.some(x => x < 0) ? d : 0) - stocks.reduce((a, s) => a + s.cap, 0)) / cap));
   return best;
 }
 
 /* ---------- rendering ---------- */
 let R = [];
 function cfg() { return { kerf: Math.max(0, num(S.kerf)), trim: Math.max(0, num(S.trim)), minArtik: Math.max(0, num(S.minArtik)) }; }
+function showLimit(on) { $('limitBox').hidden = !on; }
 function renderInputs() {
   ['kerf', 'trim', 'minArtik', 'price'].forEach(k => { const el = $(k); if (document.activeElement !== el) el.value = S[k] ?? ''; });
   $('tabs').innerHTML = S.profiles.map((p, i) => `<button class="tab" role="tab" type="button" aria-selected="${i === S.active}" data-act="tab" data-i="${i}">${esc(p.name || 'Profil ' + (i + 1))}</button>`).join('') + `<button class="tab add" type="button" data-act="addProfile">+ Profil</button>`;
@@ -363,9 +423,11 @@ function renderInputs() {
     <label class="field">Boy uzunluğu<select id="pboySel" data-pf="boySel">${[6000, 6500, 7000].map(v => `<option value="${v}" ${Number(p.boy) === v ? 'selected' : ''}>${nf(v / 1000, 1)} m</option>`).join('')}<option value="x" ${std ? '' : 'selected'}>Diğer</option></select></label>
     <label class="field" ${std ? 'hidden' : ''} id="pboyWrap">Boy (mm)<input id="pboy" type="number" min="500" step="10" value="${esc(p.boy)}" data-pf="boy"></label>
     <label class="field">Birim ağırlık (kg/m)<input id="pkgm" type="number" min="0" step="0.01" value="${esc(p.kgm ?? '')}" placeholder="boş" data-pf="kgm"></label>
+    <label class="field">Profil eni, gönye için (mm)<input id="pd" type="number" min="0" step="1" value="${esc(p.d ?? '')}" placeholder="boş" data-pf="d"></label>
     <div class="btns" style="align-self:end"><button class="btn quiet" type="button" data-act="delProfile" ${S.profiles.length < 2 ? 'disabled' : ''}>Profili sil</button></div>`;
-  $('parts').innerHTML = `<div class="row head"><span>Ölçü mm</span><span>Adet</span><span>Not</span><span></span></div>` +
-    p.parts.map((r, i) => `<div class="row"><input type="number" min="0" inputmode="numeric" aria-label="Ölçü" id="pl${i}" value="${esc(r.l)}" data-list="parts" data-i="${i}" data-k="l"><input type="number" min="0" inputmode="numeric" aria-label="Adet" id="pq${i}" value="${esc(r.q)}" data-list="parts" data-i="${i}" data-k="q"><input aria-label="Not" id="pn${i}" value="${esc(r.n || '')}" data-list="parts" data-i="${i}" data-k="n"><button class="x" type="button" aria-label="Satırı sil" data-act="del" data-list="parts" data-i="${i}">×</button></div>`).join('');
+  $('parts').innerHTML = `<div class="row head"><span>Ölçü mm</span><span>Adet</span><span title="İki ucu 45° gönye">45°</span><span>Not</span><span></span></div>` +
+    p.parts.map((r, i) => `<div class="row"><input type="number" min="0" inputmode="numeric" aria-label="Ölçü" id="pl${i}" value="${esc(r.l)}" data-list="parts" data-i="${i}" data-k="l"><input type="number" min="0" inputmode="numeric" aria-label="Adet" id="pq${i}" value="${esc(r.q)}" data-list="parts" data-i="${i}" data-k="q"><label class="chk" title="İki ucu 45° gönye"><input type="checkbox" aria-label="45° gönye" ${r.g ? 'checked' : ''} data-list="parts" data-i="${i}" data-k="g"></label><input aria-label="Not" id="pn${i}" value="${esc(r.n || '')}" data-list="parts" data-i="${i}" data-k="n"><button class="x" type="button" aria-label="Satırı sil" data-act="del" data-list="parts" data-i="${i}">×</button></div>`).join('');
+  $('addPartBtn').textContent = `+ Parça ekle (${rowCount()}/${LIMIT})`;
   $('stock').innerHTML = (p.stock.length ? `<div class="row stock head"><span>Ölçü mm</span><span>Adet</span><span></span></div>` : `<p class="hint">Rafta bu profilden artık yoksa boş bırakın.</p>`) +
     p.stock.map((r, i) => `<div class="row stock"><input type="number" min="0" inputmode="numeric" aria-label="Artık ölçüsü" id="sl${i}" value="${esc(r.l)}" data-list="stock" data-i="${i}" data-k="l"><input type="number" min="0" inputmode="numeric" aria-label="Artık adedi" id="sq${i}" value="${esc(r.q)}" data-list="stock" data-i="${i}" data-k="q"><button class="x" type="button" aria-label="Satırı sil" data-act="del" data-list="stock" data-i="${i}">×</button></div>`).join('');
 }
@@ -376,12 +438,12 @@ function compute() {
 }
 function renderResults() {
   const price = num(S.price), c = cfg();
-  let tNew = 0, tOrder = 0, tNeed = 0, tScrap = 0, tArtik = 0, tKg = 0, tScrapKg = 0, tBase = 0, hasKg = false;
+  let tNew = 0, tOrder = 0, tNeed = 0, tScrap = 0, tArtik = 0, tKg = 0, tScrapKg = 0, tBase = 0, tSaved = 0, hasKg = false;
   const rows = S.profiles.map((p, i) => {
     const r = R[i], kgm = num(p.kgm);
     if (r.empty) return `<tr data-act="tab" data-i="${i}" class="${i === S.active ? 'on' : ''}"><td>${esc(p.name)}</td><td>${nf(p.boy / 1000, 1)} m</td><td colspan="5" style="text-align:left;color:var(--muted)">parça yok</td></tr>`;
     const order = r.nNew * p.boy / 1000, need = r.need / 1000, base = r.nNew * p.boy + r.stockUsed, fire = base ? r.scrap / base * 100 : 0;
-    tNew += r.nNew; tOrder += order; tNeed += need; tScrap += r.scrap; tArtik += r.artik; tBase += base;
+    tNew += r.nNew; tOrder += order; tNeed += need; tScrap += r.scrap; tArtik += r.artik; tBase += base; tSaved += Math.max(0, r.saved);
     if (kgm > 0) { hasKg = true; tKg += order * kgm; tScrapKg += r.scrap / 1000 * kgm; }
     return `<tr data-act="tab" data-i="${i}" class="${i === S.active ? 'on' : ''}"><td>${esc(p.name)}</td><td>${nf(p.boy / 1000, 1)} m</td><td>${r.nNew}</td><td>${nf(order, 1)}</td><td>${nf(need, 1)}</td><td>%${nf(fire, 1)}</td><td>${kgm > 0 ? nf(order * kgm, 1) : '–'}</td></tr>`;
   });
@@ -393,39 +455,43 @@ function renderResults() {
     ['Fire', '%' + nf(tFire, 1), 'hot', `${nf(tScrap / 1000, 1)} m testere, uç ve kısa parça`],
     ['Rafa kalan artık', nf(tArtik / 1000, 1) + ' m', 'warm', `${nf(c.minArtik)} mm ve üstü parçalar`]
   ];
+  if (tSaved > 0) figs.push(['Gönye kazancı', nf(tSaved / 1000, 1) + ' m', '', 'iç içe yerleşimle']);
   if (hasKg) figs.push(price > 0 ? ['Fire maliyeti', nf(tScrapKg * price) + ' ₺', 'hot', `${nf(tScrapKg, 1)} kg × ${nf(price)} ₺/kg`] : ['Sipariş ağırlığı', nf(tKg) + ' kg', '', `fire ${nf(tScrapKg, 1)} kg`]);
   $('figs').innerHTML = figs.map(f => `<div class="fig"><span>${f[0]}</span><b class="${f[2]}">${f[1]}</b><small>${f[3]}</small></div>`).join('');
   $('stickyTxt').textContent = `${tNew} boy · fire %${nf(tFire, 1)} · artık ${nf(tArtik / 1000, 1)} m`;
   renderPlan();
 }
+const pcName = x => x < 0 ? `${nf(-x)} gönye` : nf(x);
 function renderPlan() {
   const p = P(), r = R[S.active], c = cfg();
   $('planTitle').textContent = `Kesim planı · ${p.name}`;
   const errs = [];
   if (r.tooLong.length) errs.push(`${r.tooLong.map(nf).join(', ')} mm boydan uzun, hesaba katılmadı.`);
+  if (r.noD.length) errs.push(num(p.d) > 0 ? `${r.noD.map(nf).join(', ')} mm profil eninin iki katından kısa, düz kesim sayıldı.` : 'Gönyeli parçaların iç içe yerleşmesi için profil enini girin.');
   $('perr').textContent = errs.join(' ');
   $('pcount').textContent = r.empty ? '' : `${r.pieces} parça · ${nf(r.need / 1000, 1)} m`;
   if (r.empty) { $('planSub').textContent = ''; $('plan').innerHTML = `<p class="empty">Bu profil için parça ölçüsü ve adet girin, kesim planı burada çizilsin.</p>`; return; }
-  const usedA = r.bins.filter(b => b.src === 'a').length;
+  const G = r.G, usedA = r.bins.filter(b => b.src === 'a').length;
   $('planSub').textContent = `${r.nNew} yeni boy${usedA ? ` + ${usedA} artık` : ''} · alt sınır ${r.lb} boy`;
   const groups = new Map();
   for (const b of r.bins) {
-    const pcs = [...b.pcs].sort((x, y) => y - x), key = b.src + '|' + b.len + '|' + pcs.join(',');
+    const pcs = [...b.pcs].sort((x, y) => (y < 0) - (x < 0) || Math.abs(y) - Math.abs(x)), key = b.src + '|' + b.len + '|' + pcs.join(',');
     const g = groups.get(key); if (g) g.n++; else groups.set(key, { n: 1, b, pcs });
   }
   const list = [...groups.values()].sort((a, b) => (b.b.src === 'a') - (a.b.src === 'a') || b.n - a.n);
-  const seg = (cls, w, txt, title) => `<div class="seg ${cls}" style="width:${(w / 1).toFixed(3)}%" title="${esc(title)}">${w > 4.5 ? esc(txt) : ''}</div>`;
-  $('plan').innerHTML = `<div class="legend"><span><i style="background:var(--accent)"></i>Parça</span><span><i style="background:var(--spring-bg);box-shadow:inset 0 0 0 2px var(--spring)"></i>Artık (≥ ${nf(c.minArtik)} mm)</span><span><i style="background:repeating-linear-gradient(135deg,var(--hot) 0 2px,transparent 2px 6px)"></i>Fire</span><span><i style="background:var(--trim)"></i>Uç kesimi</span></div>` +
+  const seg = (cls, w, txt, title) => `<div class="seg ${cls}" style="width:${w.toFixed(3)}%" title="${esc(title)}">${w > 4.5 ? esc(txt) : ''}</div>`;
+  $('plan').innerHTML = `<div class="legend"><span><i style="background:var(--accent)"></i>Parça</span><span><i style="background:var(--accent);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)"></i>Gönye parça</span><span><i style="background:var(--spring-bg);box-shadow:inset 0 0 0 2px var(--spring)"></i>Artık (≥ ${nf(c.minArtik)} mm)</span><span><i style="background:repeating-linear-gradient(135deg,var(--hot) 0 2px,transparent 2px 6px)"></i>Fire</span><span><i style="background:var(--trim)"></i>Uç kesimi</span></div>` +
     list.map(g => {
       const b = g.b, L = b.len, pct = v => v / L * 100;
       let h = '';
       const t1 = b.src === 'n' ? c.trim : 0;
       if (t1) h += seg('t', pct(t1), '', `Uç kesimi ${t1} mm`);
-      g.pcs.forEach(l => { h += seg('p', pct(l + c.kerf), nf(l), `${nf(l)} mm`); });
-      const left = L - t1 - g.pcs.reduce((a, l) => a + l + c.kerf, 0);
+      if (b.m && G.d) h += seg('f', pct(G.d), '', `Gönye başı ${nf(G.d)} mm`);
+      g.pcs.forEach(x => { h += seg(x < 0 ? 'p m' : 'p', pct(G.W(x)), nf(Math.abs(x)), `${pcName(x)} mm`); });
+      const left = L - t1 - g.pcs.reduce((a, x) => a + G.W(x), 0) - (b.m ? G.d : 0);
       if (left > 0) h += seg(b.reuse ? 'a' : 'f', pct(left), b.reuse ? nf(b.left) : '', b.reuse ? `Artık ${nf(b.left)} mm` : `Fire ${nf(left)} mm`);
-      const counts = new Map(); g.pcs.forEach(l => counts.set(l, (counts.get(l) || 0) + 1));
-      const desc = [...counts].map(([l, n]) => `${n}×${nf(l)}`).join(' + ');
+      const counts = new Map(); g.pcs.forEach(x => counts.set(x, (counts.get(x) || 0) + 1));
+      const desc = [...counts].map(([x, n]) => `${n}×${pcName(x)}`).join(' + ');
       const tail = b.reuse ? ` → artık ${nf(b.left)} mm` : (b.left > 0 ? ` → fire ${nf(b.left)} mm` : '');
       return `<div class="cut"><div class="cut-n">×${g.n}<small>${b.src === 'a' ? 'artıktan' : nf(L / 1000, 1) + ' m'}</small></div><div class="bar">${h}</div><div class="cut-d">${b.src === 'a' ? `<span class="src">Raftaki ${nf(L)} mm artık:</span> ` : ''}${desc}${tail}</div></div>`;
     }).join('');
@@ -436,10 +502,10 @@ function listText() {
     const r = R[i]; if (r.empty) return;
     t += `\n${p.name}: ${r.nNew} boy × ${nf(p.boy / 1000, 1)} m = ${nf(r.nNew * p.boy / 1000, 1)} m\n`;
     const groups = new Map();
-    r.bins.forEach(b => { const k = (b.src === 'a' ? `artık ${nf(b.len)}: ` : '') + [...b.pcs].sort((x, y) => y - x).map(nf).join(' + '); groups.set(k, (groups.get(k) || 0) + 1); });
+    r.bins.forEach(b => { const k = (b.src === 'a' ? `artık ${nf(b.len)}: ` : '') + [...b.pcs].sort((x, y) => Math.abs(y) - Math.abs(x)).map(pcName).join(' + '); groups.set(k, (groups.get(k) || 0) + 1); });
     groups.forEach((n, k) => { t += `  ${n} ad. ${k}\n`; });
   });
-  return t + `\nTestere payı ${nf(c.kerf, 1)} mm, uç kesimi ${nf(c.trim)} mm\nyaymuhendislik.net`;
+  return t + `\nTestere payı ${nf(c.kerf, 1)} mm, uç kesimi ${nf(c.trim)} mm\nGönyeli parçalar iç içe kesilir.\nyaymuhendislik.net/araclar/boy-fire/`;
 }
 
 /* ---------- events ---------- */
@@ -448,12 +514,12 @@ const later = () => { clearTimeout(timer); timer = setTimeout(compute, 200); };
 document.addEventListener('input', e => {
   const el = e.target;
   if (['kerf', 'trim', 'minArtik', 'price'].includes(el.id)) { S[el.id] = el.value; return el.id === 'price' ? (renderResults(), save()) : later(); }
-  if (el.dataset.list) { P()[el.dataset.list][+el.dataset.i][el.dataset.k] = el.value; return later(); }
+  if (el.dataset.list) { P()[el.dataset.list][+el.dataset.i][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; return later(); }
   if (el.dataset.pf) {
     const p = P(), f = el.dataset.pf;
     if (f === 'name') { p.name = el.value; $('tabs').children[S.active].textContent = el.value || 'Profil'; renderResults(); save(); return; }
     if (f === 'boySel') { if (el.value === 'x') { $('pboyWrap').hidden = false; return; } p.boy = +el.value; $('pboyWrap').hidden = true; $('pboy').value = p.boy; }
-    else if (f === 'boy') p.boy = el.value; else if (f === 'kgm') p.kgm = el.value;
+    else if (f === 'boy') p.boy = el.value; else if (f === 'kgm') p.kgm = el.value; else if (f === 'd') p.d = el.value;
     return later();
   }
 });
@@ -461,22 +527,31 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, p = P();
   if (a === 'tab') { S.active = +el.dataset.i; renderInputs(); renderResults(); save(); return; }
-  if (a === 'addProfile') { S.profiles.push({ name: 'Profil ' + (S.profiles.length + 1), boy: 6500, kgm: '', parts: [{ l: '', q: '', n: '' }], stock: [] }); S.active = S.profiles.length - 1; }
-  else if (a === 'delProfile') { if (S.profiles.length < 2) return; S.profiles.splice(S.active, 1); S.active = Math.max(0, S.active - 1); }
-  else if (a === 'addPart') { p.parts.push({ l: '', q: '', n: '' }); renderInputs(); $('pl' + (p.parts.length - 1)).focus(); return; }
+  if (a === 'addProfile') {
+    if (rowCount() >= LIMIT) { showLimit(true); return; }
+    S.profiles.push({ name: 'Profil ' + (S.profiles.length + 1), boy: 6500, kgm: '', d: '', parts: [{ l: '', q: '', g: false, n: '' }], stock: [] }); S.active = S.profiles.length - 1;
+  }
+  else if (a === 'delProfile') { if (S.profiles.length < 2) return; S.profiles.splice(S.active, 1); S.active = Math.max(0, S.active - 1); showLimit(false); }
+  else if (a === 'addPart') {
+    if (rowCount() >= LIMIT) { showLimit(true); return; }
+    p.parts.push({ l: '', q: '', g: false, n: '' }); renderInputs(); $('pl' + (p.parts.length - 1)).focus(); return;
+  }
   else if (a === 'addStock') { p.stock.push({ l: '', q: 1 }); renderInputs(); $('sl' + (p.stock.length - 1)).focus(); return; }
-  else if (a === 'del') { p[el.dataset.list].splice(+el.dataset.i, 1); }
+  else if (a === 'del') { p[el.dataset.list].splice(+el.dataset.i, 1); if (el.dataset.list === 'parts') showLimit(false); }
   else if (a === 'togglePaste') { $('pasteBox').hidden = !$('pasteBox').hidden; if (!$('pasteBox').hidden) $('paste').focus(); return; }
   else if (a === 'doPaste') {
     const add = $('paste').value.split(/\r?\n/).map(line => {
       const m = line.trim().match(/^(\d+(?:[.,]\d+)?)[\s;\t]+(\d+)(?:[\s;\t]+(.*))?$/);
-      return m ? { l: Math.round(num(m[1])), q: +m[2], n: (m[3] || '').trim() } : null;
+      return m ? { l: Math.round(num(m[1])), q: +m[2], g: false, n: (m[3] || '').trim() } : null;
     }).filter(Boolean);
     if (!add.length) { $('perr').textContent = 'Satırlar okunamadı. Her satırda önce ölçü, sonra adet olmalı.'; return; }
-    p.parts = p.parts.filter(r => num(r.l) > 0 || num(r.q) > 0).concat(add); $('paste').value = ''; $('pasteBox').hidden = true;
+    p.parts = p.parts.filter(r => num(r.l) > 0 || num(r.q) > 0);
+    const room = Math.max(0, LIMIT - rowCount());
+    p.parts = p.parts.concat(add.slice(0, room)); $('paste').value = ''; $('pasteBox').hidden = true;
+    showLimit(add.length > room);
   }
-  else if (a === 'sample') { S = SAMPLE(); }
-  else if (a === 'clear') { S = { kerf: S.kerf, trim: S.trim, minArtik: S.minArtik, price: S.price, active: 0, profiles: [{ name: 'Kasa', boy: 6500, kgm: '', parts: [{ l: '', q: '', n: '' }], stock: [] }] }; }
+  else if (a === 'sample') { S = SAMPLE(); showLimit(false); }
+  else if (a === 'clear') { S = { kerf: S.kerf, trim: S.trim, minArtik: S.minArtik, price: S.price, active: 0, profiles: [{ name: 'Kasa', boy: 6500, kgm: '', d: '', parts: [{ l: '', q: '', g: false, n: '' }], stock: [] }] }; showLimit(false); }
   else if (a === 'copy') {
     const txt = listText(), done = ok => { el.textContent = ok ? 'Kopyalandı ✓' : 'Kopyalanamadı, metni seçip kopyalayın'; setTimeout(() => el.textContent = 'Listeyi kopyala (WhatsApp için)', 2200); };
     try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (err) { done(false); }
@@ -485,7 +560,9 @@ document.addEventListener('click', e => {
   else if (a === 'print') { window.print(); return; }
   renderInputs(); compute();
 });
-if (/yaymuhendislik|github\.io|localhost|^$/.test(location.hostname) && location.protocol !== 'about:') $('printBtn').hidden = false;
+$('printBtn').hidden = false;
 renderInputs(); compute();
 }
 </script>
+</body>
+</html>

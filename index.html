@@ -224,6 +224,15 @@ section { padding-block: 4.5rem; }
 .ref:hover .ref-meta span, .ref:focus-visible .ref-meta span { text-decoration: underline; }
 @media (max-width: 900px) { .refs { grid-template-columns: 1fr; } }
 
+/* Free tools */
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 50rem; }
+.tool { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--spring); padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; color: var(--ink); text-decoration: none; min-width: 0; }
+.tool h3 { font-size: 1.45rem; font-weight: 600; }
+.tool p { color: var(--muted); }
+.tool-go { font-weight: 600; color: var(--accent); margin-top: auto; }
+.tool:hover .tool-go, .tool:focus-visible .tool-go { text-decoration: underline; }
+@media (max-width: 900px) { .tools { grid-template-columns: 1fr; } }
+
 /* Feature: factory bar order */
 .feature { background: var(--band); border-block: 1px solid var(--line); }
 .feature-head { display: flex; flex-direction: column; gap: .8rem; max-width: 46rem; margin-bottom: 2.5rem; }
@@ -354,6 +363,7 @@ section { padding-block: 4.5rem; }
       <a href="#hizmetler">Hizmetler</a>
       <a href="#surec">Süreç</a>
       <a href="#referanslar">Referanslar</a>
+      <a href="#araclar">Ücretsiz araçlar</a>
       <a href="#iletisim">İletişim</a>
     </nav>
   </div>
@@ -474,6 +484,26 @@ section { padding-block: 4.5rem; }
       </ul>
     </div>
   </section>
+
+  <section id="araclar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Ücretsiz araçlar</span>
+        <h2>Atölye için hesap araçları</h2>
+        <p>Küçük işler için kendiniz hesaplayın, ücretsiz. Bütün projenin listesini ise biz çıkaralım.</p>
+      </div>
+      <div class="tools">
+        <a class="tool" href="araclar/boy-fire/">
+          <span class="label">Araç 01</span>
+          <h3>Boy ve fire hesaplayıcı</h3>
+          <p>Parça ölçülerini girin; kaç boy profil sipariş edeceğinizi, kesim planını ve fireyi hemen görün. Gönyeli parçalar iç içe yerleşir, raftaki artıklar önce kullanılır.</p>
+          <span class="tool-go">Hesaplayıcıyı aç →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="dim" role="presentation"></div></div>
 
   <section id="hizmetler">
     <div class="wrap">
