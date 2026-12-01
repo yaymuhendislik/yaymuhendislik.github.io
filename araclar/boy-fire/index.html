@@ -83,9 +83,20 @@ input[type=number] { font-family: var(--mono); text-align: right; }
 .row.head span:nth-child(3) { text-align: center; }
 .chk { display: grid; place-items: center; height: 40px; cursor: pointer; }
 .chk input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
-.limit { border: 2px solid var(--spring); background: var(--spring-bg); padding: .9rem 1rem; display: grid; gap: .5rem; }
-.limit b { font: 600 1.1rem var(--display); }
-.limit p { font-size: .92rem; }
+.limit { border: 0; border-top: 6px solid var(--spring); padding: 0; width: min(34rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.limit::backdrop { background: rgba(12, 22, 34, .72); backdrop-filter: blur(3px); }
+.limit[open] { animation: pop .18s ease-out; }
+@keyframes pop { from { transform: translateY(12px) scale(.98); opacity: 0; } }
+.lim-in { padding: 1.6rem 1.5rem 1.4rem; display: grid; gap: 1rem; position: relative; }
+.lim-tag { font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--spring); }
+.limit h2 { font-size: clamp(1.7rem, 5vw, 2.2rem); font-weight: 700; padding-right: 2rem; }
+.limit p { color: var(--muted); }
+.limit ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+.limit li { padding-left: 1.2rem; position: relative; }
+.limit li::before { content: ""; position: absolute; left: 0; top: .72em; width: .6rem; height: 2px; background: var(--spring); }
+.limit .btns .btn { flex: 1 1 12rem; min-height: 48px; font-size: 1rem; }
+.lim-x { position: absolute; top: .6rem; right: .6rem; }
+.lim-later { justify-self: center; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: .9rem; padding: .4rem; }
 .row input { padding: .45rem .5rem; }
 .x { width: 40px; height: 40px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1.2rem; }
 .x:hover { color: var(--hot); }
@@ -206,14 +217,7 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
           <div class="btns" style="margin-top:.5rem"><button class="btn primary" type="button" data-act="doPaste">Listeye ekle</button><span class="hint">Excel'den iki ya da üç sütunu kopyalayıp buraya yapıştırın.</span></div>
         </div>
         <p class="err" id="perr"></p>
-        <div class="limit" id="limitBox" hidden>
-          <b>Ücretsiz sürümde en fazla <span class="lim-n"></span> parça</b>
-          <p>Daha uzun listeleri biz hesaplayalım. Projenizi ya da parça listenizi gönderin; tüm kesim planını ve fabrika sipariş listesini hazırlayıp dönelim.</p>
-          <div class="btns">
-            <a class="btn primary" href="../../#proje-gonder">Projenizi gönderin</a>
-            <a class="btn" href="https://wa.me/905441151443?text=Merhaba%2C%20kesim%20listesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp ile yazın</a>
-          </div>
-        </div>
+
       </div>
       <div class="blk">
         <h2>Elimdeki artıklar <span class="hint">önce bunlar kullanılır</span></h2>
@@ -262,6 +266,26 @@ textarea { font-family: var(--mono); font-size: 14px; min-height: 7rem; }
   <div><h3>Artık ve fire farkı</h3><p>Boydan kalan parça, belirlediğiniz en kısa ölçüden uzunsa <b>artık</b> sayılır ve rafa kaldırılır. Daha kısa parçalar, testere payı ve uç kesimleri <b>fire</b>dir.</p></div>
   <div><h3>Gönye kesimler</h3><p>İki ucu 45° kesilen parçalarda <b>45°</b> kutusunu işaretleyin, profil enini girin. Gönyeli parçalar ters çevrilerek iç içe dizilir, her parçada profil eni kadar kazanılır. Ölçüyü uzun kenardan girin.</p></div>
 </div>
+
+<dialog class="limit" id="limitBox" aria-labelledby="limT">
+  <div class="lim-in">
+    <button class="x lim-x" type="button" aria-label="Kapat" data-act="closeLimit">×</button>
+    <span class="lim-tag">Ücretsiz sürüm · <span class="lim-n"></span> parça</span>
+    <h2 id="limT">Bu iş ücretsiz sürüme sığmıyor</h2>
+    <p>Ücretsiz hesaplayıcı en fazla <b><span class="lim-n"></span> parça</b> ile çalışır. Gerçek bir işin listesini bize gönderin, tamamını biz hesaplayalım.</p>
+    <ul>
+      <li>Tüm profillerin kesim planı, boy boy</li>
+      <li>Fabrikaya doğrudan gidecek sipariş listesi</li>
+      <li>Gönye ve artık dahil en az fire</li>
+      <li>Aynı gün dönüş</li>
+    </ul>
+    <div class="btns">
+      <a class="btn primary" href="../../#proje-gonder">Projenizi gönderin</a>
+      <a class="btn" href="https://wa.me/905441151443?text=Merhaba%2C%20kesim%20listesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp · 0544 115 14 43</a>
+    </div>
+    <button class="lim-later" type="button" data-act="closeLimit">Şimdilik <span class="lim-n"></span> parçayla devam et</button>
+  </div>
+</dialog>
 
 <div class="sticky" id="sticky"><span id="stickyTxt"></span><a href="#figs">Sonuç ↑</a></div>
 
@@ -413,7 +437,8 @@ function solve(p, cfg) {
 /* ---------- rendering ---------- */
 let R = [];
 function cfg() { return { kerf: Math.max(0, num(S.kerf)), trim: Math.max(0, num(S.trim)), minArtik: Math.max(0, num(S.minArtik)) }; }
-function showLimit(on) { $('limitBox').hidden = !on; }
+function showLimit(on) { const d = $('limitBox'); if (on && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } else if (!on && d.open) d.close ? d.close() : d.removeAttribute('open'); }
+$('limitBox').addEventListener('click', e => { if (e.target === e.currentTarget) showLimit(false); });
 function renderInputs() {
   ['kerf', 'trim', 'minArtik', 'price'].forEach(k => { const el = $(k); if (document.activeElement !== el) el.value = S[k] ?? ''; });
   $('tabs').innerHTML = S.profiles.map((p, i) => `<button class="tab" role="tab" type="button" aria-selected="${i === S.active}" data-act="tab" data-i="${i}">${esc(p.name || 'Profil ' + (i + 1))}</button>`).join('') + `<button class="tab add" type="button" data-act="addProfile">+ Profil</button>`;
@@ -538,6 +563,7 @@ document.addEventListener('click', e => {
   }
   else if (a === 'addStock') { p.stock.push({ l: '', q: 1 }); renderInputs(); $('sl' + (p.stock.length - 1)).focus(); return; }
   else if (a === 'del') { p[el.dataset.list].splice(+el.dataset.i, 1); if (el.dataset.list === 'parts') showLimit(false); }
+  else if (a === 'closeLimit') { showLimit(false); return; }
   else if (a === 'togglePaste') { $('pasteBox').hidden = !$('pasteBox').hidden; if (!$('pasteBox').hidden) $('paste').focus(); return; }
   else if (a === 'doPaste') {
     const add = $('paste').value.split(/\r?\n/).map(line => {
