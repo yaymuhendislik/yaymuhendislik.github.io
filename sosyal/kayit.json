@@ -1,7 +1,13 @@
 {
   "hesaplar": {
-    "instagram": {"kullanici": "yay_muhendislik", "id": "17841467274146639"},
-    "facebook": {"sayfa": "Yay Mühendislik", "id": "1481541495041103"}
+    "instagram": {
+      "kullanici": "yay_muhendislik",
+      "id": "17841467274146639"
+    },
+    "facebook": {
+      "sayfa": "Yay Mühendislik",
+      "id": "1481541495041103"
+    }
   },
   "paylasimlar": [
     {
@@ -9,20 +15,40 @@
       "tarih": "2026-12-01T20:20:09+00:00",
       "tur": "Görsel",
       "baslik": "Tanışma: Projeniz çizildi. Metrajı bize bırakın.",
-      "instagram": {"id": "18100373417663347", "link": "https://www.instagram.com/p/Dga0u1sDuJz/"},
-      "facebook": {"id": "1481541495041103_122101267551565465", "foto_id": "122101267515565465", "link": "https://www.facebook.com/122101267845565465/posts/122101267551565465"},
+      "instagram": {
+        "id": "18100373417663347",
+        "link": "https://www.instagram.com/p/Dga0u1sDuJz/"
+      },
+      "facebook": {
+        "id": "1481541495041103_122101267551565465",
+        "foto_id": "122101267515565465",
+        "link": "https://www.facebook.com/122101267845565465/posts/122101267551565465"
+      },
       "durum": "Yayında",
-      "dosyalar": ["001/gorsel.jpg", "001/metin.txt"]
+      "dosyalar": [
+        "001/gorsel.jpg",
+        "001/metin.txt"
+      ]
     },
     {
       "no": 2,
       "tarih": "2026-12-02T07:44:51+00:00",
       "tur": "Reels",
       "baslik": "Bir Daire, Bir Metraj · Bölüm 1: Ahmet Bey'in dairesi",
-      "instagram": null,
-      "facebook": {"id": "2270917087176131", "link": "https://www.facebook.com/reel/2270917087176131/"},
-      "durum": "Facebook'ta yayında, Instagram bekliyor",
-      "dosyalar": ["002/video.mp4", "002/metin.txt"]
+      "instagram": {
+        "id": "18402942019164289",
+        "link": "https://www.instagram.com/reel/DgcDSEEhSfF/",
+        "tarih": "2026-12-02T07:47:24+00:00"
+      },
+      "facebook": {
+        "id": "2270917087176131",
+        "link": "https://www.facebook.com/reel/2270917087176131/"
+      },
+      "durum": "Yayında",
+      "dosyalar": [
+        "002/video.mp4",
+        "002/metin.txt"
+      ]
     }
   ]
 }
